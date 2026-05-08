@@ -1,0 +1,548 @@
+lesson:
+  id: "microscopy-techniques"
+  title: "Comparing Microscopy Techniques"
+
+  total_points: 19
+  grounding_threshold: 0.80
+
+  nodes:
+    - id: "how-microscopy-developed"
+      title: "How Microscopy Techniques Developed"
+      order: 1
+
+      granules:
+        - id: "microscopy-timeline"
+          order: 1
+          points: 3
+          concepts:
+            - id: "light-date"
+              detail: "Light microscopes developed mid-1600s"
+            - id: "electron-date"
+              detail: "Electron microscopes developed 1930s"
+            - id: "gap"
+              detail: "Roughly 300-year gap between them"
+          teach: >
+            Light microscopes were first developed in the mid-1600s.
+            Electron microscopes came much later, in the 1930s.
+            That's roughly a 300-year gap, which gives you a sense of
+            just how big a leap electron microscopy was.
+          verify_question: >
+            When were light microscopes and electron microscopes developed,
+            and roughly how long was there between them?
+          verify_accept:
+            - "mid-1600s or 1600s for light microscopes"
+            - "1930s for electron microscopes"
+            - "approximately 300 years or 3 centuries for the gap"
+          teaching_components:
+            - type: "timeline"
+              description: "Timeline showing light microscopes (mid-1600s) and electron microscopes (1930s) with the 300-year gap."
+              props:
+                events:
+                  - date: "Mid-1600s"
+                    title: "Light microscopes developed"
+                    description: "First compound microscopes using visible light."
+                  - date: "1930s"
+                    title: "Electron microscopes developed"
+                    description: "A 300-year leap to electron-based imaging."
+          deck_variants:
+            # --- Single concept cards ---
+            - type: quiz
+              concepts: [light-date]
+              question: "When were light microscopes first developed?"
+              options:
+                - label: "Mid-1600s"
+                  correct: true
+                - label: "1800s"
+                - label: "1930s"
+                - label: "1200s"
+            - type: fill-blank
+              concepts: [light-date]
+              sentence: "Light microscopes were first developed in the ___."
+              answer: "mid-1600s"
+            - type: quiz
+              concepts: [electron-date]
+              question: "When were electron microscopes developed?"
+              options:
+                - label: "1930s"
+                  correct: true
+                - label: "Mid-1600s"
+                - label: "1800s"
+                - label: "1960s"
+            - type: fill-blank
+              concepts: [electron-date]
+              sentence: "Electron microscopes were developed in the ___."
+              answer: "1930s"
+            - type: quiz
+              concepts: [gap]
+              question: "How long was the gap between light and electron microscope development?"
+              options:
+                - label: "About 300 years"
+                  correct: true
+                - label: "About 50 years"
+                - label: "About 100 years"
+                - label: "About 500 years"
+            # --- Synthesis cards (2 concepts max) ---
+            - type: short-answer
+              concepts: [light-date, electron-date]
+              question: "When were light and electron microscopes developed?"
+              answer: "Light microscopes in the mid-1600s, electron microscopes in the 1930s."
+            - type: drag-match
+              concepts: [light-date, electron-date]
+              pairs:
+                - left: "Light microscope"
+                  right: "Mid-1600s"
+                - left: "Electron microscope"
+                  right: "1930s"
+
+        - id: "light-vs-electron-mechanism"
+          order: 2
+          points: 3
+          concepts:
+            - id: "light-beam"
+              detail: "Light microscopes use a beam of light"
+            - id: "electron-beam"
+              detail: "Electron microscopes use a beam of electrons"
+            - id: "wavelength-reason"
+              detail: "Electrons have shorter wavelength, enabling more detail"
+          teach: >
+            Light microscopes use a beam of light to form an image.
+            Electron microscopes use a beam of electrons instead.
+            The reason that matters is electrons have a much shorter
+            wavelength than light, which means they can reveal far more detail.
+          verify_question: >
+            What does each type of microscope use to form an image,
+            and why does that difference matter?
+          verify_accept:
+            - "Light microscopes use light / beam of light"
+            - "Electron microscopes use electrons / beam of electrons"
+            - "Shorter wavelength enables more detail / finer resolution"
+          teaching_components:
+            - type: "comparison"
+              description: "Comparison of light vs electron microscopes: beam type, wavelength, and detail level."
+              props:
+                title: "Light vs Electron Microscopes"
+                headers:
+                  - "Light Microscope"
+                  - "Electron Microscope"
+                items:
+                  - label: "Beam type"
+                    values: ["Visible light", "Electrons"]
+                  - label: "Wavelength"
+                    values: ["Long (400-700nm)", "Very short (~0.004nm)"]
+                  - label: "Detail level"
+                    values: ["Lower", "Much higher"]
+          deck_variants:
+            - type: quiz
+              concepts: [light-beam]
+              question: "What does a light microscope use to form an image?"
+              options:
+                - label: "A beam of light"
+                  correct: true
+                - label: "A beam of electrons"
+                - label: "X-rays"
+                - label: "Sound waves"
+            - type: quiz
+              concepts: [electron-beam]
+              question: "What does an electron microscope use to form an image?"
+              options:
+                - label: "A beam of electrons"
+                  correct: true
+                - label: "A beam of light"
+                - label: "Radio waves"
+                - label: "Infrared radiation"
+            - type: fill-blank
+              concepts: [wavelength-reason]
+              sentence: "Electrons can reveal more detail because they have a shorter ___."
+              answer: "wavelength"
+            - type: quiz
+              concepts: [wavelength-reason]
+              question: "Why can electron microscopes reveal finer detail than light microscopes?"
+              options:
+                - label: "Electrons have a shorter wavelength"
+                  correct: true
+                - label: "Electrons are brighter"
+                - label: "Electrons are larger"
+                - label: "Electrons move slower"
+            - type: drag-match
+              concepts: [light-beam, electron-beam]
+              pairs:
+                - left: "Light microscope"
+                  right: "Beam of light"
+                - left: "Electron microscope"
+                  right: "Beam of electrons"
+            - type: short-answer
+              concepts: [electron-beam, wavelength-reason]
+              question: "What do electron microscopes use, and why does it matter?"
+              answer: "A beam of electrons. Their shorter wavelength enables much finer detail and resolution."
+
+        - id: "tem-vs-sem"
+          order: 3
+          points: 3
+          concepts:
+            - id: "tem-mechanism"
+              detail: "TEM fires electrons through thin specimen slice, produces 2D image"
+            - id: "sem-mechanism"
+              detail: "SEM bounces electrons off surface, produces 3D image"
+            - id: "distinction"
+              detail: "TEM = through (cross-section, 2D), SEM = off surface (3D)"
+          teach: >
+            A Transmission Electron Microscope (TEM) fires electrons through
+            a really thin slice of the specimen, producing a flat 2D
+            cross-section image. A Scanning Electron Microscope (SEM) bounces
+            electrons off the surface, building up a 3D image of what the
+            outside looks like. TEM looks through, SEM looks at.
+          verify_question: >
+            How does a TEM produce an image compared to a SEM?
+          verify_accept:
+            - "TEM fires/sends electrons through the specimen or a thin slice"
+            - "TEM produces 2D / cross-section images"
+            - "SEM bounces electrons off the surface"
+            - "SEM produces 3D / surface images"
+          teaching_components:
+            - type: "comparison"
+              description: "TEM vs SEM comparison: beam direction, image type, and what each is best for."
+              props:
+                title: "TEM vs SEM"
+                headers:
+                  - "TEM"
+                  - "SEM"
+                items:
+                  - label: "Beam direction"
+                    values: ["Through specimen", "Bounced off surface"]
+                  - label: "Image type"
+                    values: ["2D cross-section", "3D surface image"]
+                  - label: "Best for"
+                    values: ["Internal structure", "Surface detail"]
+          deck_variants:
+            - type: quiz
+              concepts: [tem-mechanism]
+              question: "How does a TEM form an image?"
+              options:
+                - label: "Fires electrons through a thin specimen slice"
+                  correct: true
+                - label: "Bounces electrons off the surface"
+                - label: "Uses visible light through a lens"
+                - label: "Reflects X-rays off the specimen"
+            - type: quiz
+              concepts: [sem-mechanism]
+              question: "How does a SEM form an image?"
+              options:
+                - label: "Bounces electrons off the specimen surface"
+                  correct: true
+                - label: "Fires electrons through a thin slice"
+                - label: "Uses a beam of light"
+                - label: "Sends sound waves through the specimen"
+            - type: fill-blank
+              concepts: [tem-mechanism]
+              sentence: "A TEM produces a ___ cross-section image."
+              answer: "2D"
+            - type: fill-blank
+              concepts: [sem-mechanism]
+              sentence: "A SEM produces a ___ surface image."
+              answer: "3D"
+            - type: drag-match
+              concepts: [tem-mechanism, sem-mechanism]
+              pairs:
+                - left: "TEM"
+                  right: "Electrons through specimen, 2D image"
+                - left: "SEM"
+                  right: "Electrons off surface, 3D image"
+            - type: short-answer
+              concepts: [tem-mechanism, sem-mechanism]
+              question: "What is the key difference between how TEM and SEM form images?"
+              answer: "TEM fires electrons through a thin slice for a 2D cross-section. SEM bounces electrons off the surface for a 3D image."
+
+    - id: "magnification-and-resolution"
+      title: "Magnification and Resolution Differences"
+      order: 2
+
+      granules:
+        - id: "magnification-comparison"
+          order: 1
+          points: 3
+          concepts:
+            - id: "light-mag"
+              detail: "Light microscopes magnify up to approximately x2,000"
+            - id: "electron-mag"
+              detail: "Electron microscopes magnify up to approximately x2,000,000"
+            - id: "mag-difference"
+              detail: "Roughly 1,000 times more powerful"
+          teach: >
+            Light microscopes can magnify up to around 2,000 times.
+            Electron microscopes can magnify up to around 2,000,000 times.
+            That means electron microscopes are roughly 1,000 times more
+            powerful in terms of magnification.
+          verify_question: >
+            What are the maximum magnifications for light and electron
+            microscopes, and roughly how much more powerful is the
+            electron microscope?
+          verify_accept:
+            - "Light approximately x2,000"
+            - "Electron approximately x2,000,000"
+            - "Approximately 1,000 times difference"
+          teaching_components:
+            - type: "table"
+              description: "Magnification table: Light x2,000, Electron x2,000,000, difference ~1,000x."
+              props:
+                caption: "Maximum Magnification"
+                headers:
+                  - "Microscope"
+                  - "Max Magnification"
+                rows:
+                  - ["Light", "x2,000"]
+                  - ["Electron", "x2,000,000"]
+                  - ["Difference", "~1,000x more powerful"]
+          deck_variants:
+            - type: fill-blank
+              concepts: [light-mag]
+              sentence: "Light microscopes magnify up to x___."
+              answer: "2,000"
+            - type: fill-blank
+              concepts: [electron-mag]
+              sentence: "Electron microscopes magnify up to x___."
+              answer: "2,000,000"
+            - type: quiz
+              concepts: [light-mag]
+              question: "What is the maximum magnification of a light microscope?"
+              options:
+                - label: "x2,000"
+                  correct: true
+                - label: "x200"
+                - label: "x20,000"
+                - label: "x2,000,000"
+            - type: quiz
+              concepts: [mag-difference]
+              question: "How many times more powerful is an electron microscope than a light microscope?"
+              options:
+                - label: "About 1,000 times"
+                  correct: true
+                - label: "About 100 times"
+                - label: "About 10 times"
+                - label: "About 10,000 times"
+            - type: drag-match
+              concepts: [light-mag, electron-mag]
+              pairs:
+                - left: "Light microscope"
+                  right: "x2,000"
+                - left: "Electron microscope"
+                  right: "x2,000,000"
+            - type: short-answer
+              concepts: [light-mag, electron-mag]
+              question: "What are the maximum magnifications of light and electron microscopes?"
+              answer: "Light microscopes magnify up to x2,000. Electron microscopes up to x2,000,000."
+
+        - id: "resolution-comparison"
+          order: 2
+          points: 4
+          concepts:
+            - id: "resolution-definition"
+              detail: "Resolution is the ability to distinguish two separate points"
+            - id: "light-resolution"
+              detail: "Light microscopes resolve to approximately 200nm"
+            - id: "sem-resolution"
+              detail: "SEM resolves to approximately 10nm"
+            - id: "tem-resolution"
+              detail: "TEM resolves to approximately 0.2nm"
+          teach: >
+            Resolution is the ability to distinguish between two separate
+            points. You can magnify something a million times, but if the
+            image is blurry you can't see the detail. Light microscopes
+            resolve to about 200 nanometres. SEMs get down to about 10nm.
+            TEMs go the furthest at about 0.2nm.
+          verify_question: >
+            What is resolution, and what are the resolution limits for
+            each type of microscope?
+          verify_accept:
+            - "Resolution is the ability to distinguish between two separate points"
+            - "Light microscopes approximately 200nm"
+            - "SEM approximately 10nm"
+            - "TEM approximately 0.2nm"
+          teaching_components:
+            - type: "table"
+              description: "Resolution table: Light ~200nm, SEM ~10nm, TEM ~0.2nm."
+              props:
+                caption: "Resolution Limits"
+                headers:
+                  - "Microscope"
+                  - "Resolution"
+                rows:
+                  - ["Light", "~200 nm"]
+                  - ["SEM", "~10 nm"]
+                  - ["TEM", "~0.2 nm"]
+          deck_variants:
+            - type: quiz
+              concepts: [resolution-definition]
+              question: "What does resolution in microscopy refer to?"
+              options:
+                - label: "The ability to distinguish two separate points"
+                  correct: true
+                - label: "The size of the microscope lens"
+                - label: "The ability to magnify an image"
+                - label: "The amount of light used"
+            - type: fill-blank
+              concepts: [resolution-definition]
+              sentence: "Resolution is the ability to distinguish two ___ points."
+              answer: "separate"
+            - type: fill-blank
+              concepts: [light-resolution]
+              sentence: "Light microscopes resolve to approximately ___ nm."
+              answer: "200"
+            - type: fill-blank
+              concepts: [tem-resolution]
+              sentence: "TEM resolves to approximately ___ nm."
+              answer: "0.2"
+            - type: quiz
+              concepts: [sem-resolution]
+              question: "What is the resolution limit of a SEM?"
+              options:
+                - label: "~10 nm"
+                  correct: true
+                - label: "~200 nm"
+                - label: "~0.2 nm"
+                - label: "~1,000 nm"
+            - type: drag-match
+              concepts: [light-resolution, sem-resolution, tem-resolution]
+              pairs:
+                - left: "Light microscope"
+                  right: "~200 nm"
+                - left: "SEM"
+                  right: "~10 nm"
+                - left: "TEM"
+                  right: "~0.2 nm"
+            - type: short-answer
+              concepts: [resolution-definition, light-resolution]
+              question: "What is resolution, and what is the limit for a light microscope?"
+              answer: "Resolution is the ability to distinguish two separate points. Light microscopes resolve to about 200nm."
+
+        - id: "practical-pros-cons"
+          order: 3
+          points: 3
+          concepts:
+            - id: "light-advantages"
+              detail: "Cheap, portable, can view live specimens"
+            - id: "electron-disadvantages"
+              detail: "Expensive, large, need controlled environments, kills specimen"
+            - id: "tradeoff"
+              detail: "Power versus practicality trade-off"
+          teach: >
+            Light microscopes are cheap, portable, and can view live
+            specimens. Electron microscopes are far more powerful but
+            expensive, large, need controlled environments, and the
+            preparation process kills the specimen. There is a real
+            trade-off: power versus practicality.
+          verify_question: >
+            Can you give me two advantages that light microscopes have
+            over electron microscopes?
+          verify_accept:
+            - "Cheap / inexpensive"
+            - "Portable"
+            - "Can view live specimens"
+          verify_pass_threshold: 2
+          teaching_components:
+            - type: "comparison"
+              description: "Practical trade-offs: cost, size, specimen handling, and environment for light vs electron microscopes."
+              props:
+                title: "Light vs Electron: Practical Trade-offs"
+                headers:
+                  - "Light Microscope"
+                  - "Electron Microscope"
+                items:
+                  - label: "Cost"
+                    values: ["Cheap", "Very expensive"]
+                  - label: "Size"
+                    values: ["Portable", "Room-sized"]
+                  - label: "Specimens"
+                    values: ["Can view live", "Kills specimen"]
+                  - label: "Environment"
+                    values: ["Any setting", "Controlled vacuum"]
+          deck_variants:
+            - type: quiz
+              concepts: [light-advantages]
+              question: "Which is an advantage of light microscopes?"
+              options:
+                - label: "Can view living specimens"
+                  correct: true
+                - label: "Higher magnification"
+                - label: "Better resolution"
+                - label: "Shows 3D surface images"
+            - type: quiz
+              concepts: [electron-disadvantages]
+              question: "What is a disadvantage of electron microscopes?"
+              options:
+                - label: "The specimen must be dead"
+                  correct: true
+                - label: "Low magnification"
+                - label: "Cannot produce 3D images"
+                - label: "They are very portable"
+            - type: fill-blank
+              concepts: [electron-disadvantages]
+              sentence: "Electron microscopes require a controlled ___ environment."
+              answer: "vacuum"
+            - type: fill-blank
+              concepts: [light-advantages]
+              sentence: "Light microscopes are cheap, portable, and can view ___ specimens."
+              answer: "live"
+            - type: drag-match
+              concepts: [light-advantages, electron-disadvantages]
+              pairs:
+                - left: "Light microscope"
+                  right: "Cheap, portable, live specimens"
+                - left: "Electron microscope"
+                  right: "Expensive, large, kills specimen"
+            - type: short-answer
+              concepts: [light-advantages, electron-disadvantages]
+              question: "Give one advantage of light microscopes and one disadvantage of electron microscopes."
+              answer: "Light microscopes can view living specimens. Electron microscopes kill the specimen during preparation."
+
+  glossary:
+    - term: "light microscope"
+      aliases: ["light microscopes"]
+      definition: >
+        A microscope that uses a beam of visible light to magnify specimens.
+        Developed in the mid-1600s, with magnification up to around x2,000.
+
+    - term: "electron microscope"
+      aliases: ["electron microscopes"]
+      definition: >
+        A microscope that uses a beam of electrons instead of light, enabling
+        much higher magnification and resolution.
+
+    - term: "TEM"
+      aliases: ["Transmission Electron Microscope", "Transmission Electron Microscopes"]
+      definition: >
+        A type of electron microscope that fires electrons through a thin
+        specimen slice to produce a detailed 2D cross-section image.
+
+    - term: "SEM"
+      aliases: ["Scanning Electron Microscope", "Scanning Electron Microscopes"]
+      definition: >
+        A type of electron microscope that bounces electrons off a specimen's
+        surface to build up a detailed 3D image.
+
+    - term: "magnification"
+      definition: >
+        How much larger an image appears compared to the actual size of the
+        specimen. Measured as a multiplier, e.g. x2,000.
+
+    - term: "resolution"
+      definition: >
+        The ability to distinguish between two separate points that are close
+        together. Higher resolution means finer detail, regardless of
+        magnification.
+
+    - term: "wavelength"
+      definition: >
+        The distance between successive peaks of a wave. Electrons have a much
+        shorter wavelength than visible light, which is why electron microscopes
+        can resolve finer detail.
+
+    - term: "specimen"
+      aliases: ["specimens"]
+      definition: >
+        The sample or object being examined under a microscope.
+
+    - term: "nanometre"
+      aliases: ["nm", "nanometres", "nanometer", "nanometers"]
+      definition: >
+        A unit of length equal to one billionth of a metre. Used to measure
+        microscope resolution.

@@ -1,0 +1,478 @@
+lesson:
+  id: "python-basics"
+  title: "Python Basics: Output, Variables, and Errors"
+
+  total_points: 14
+  grounding_threshold: 0.80
+  lesson_type: coding
+
+  nodes:
+    - id: "output-and-expressions"
+      title: "Output and Expressions"
+      order: 1
+
+      granules:
+        - id: "print-strings"
+          order: 1
+          points: 2
+          concepts:
+            - id: "print-function"
+              detail: "print() displays output to the screen"
+            - id: "print-string-syntax"
+              detail: "Text must be wrapped in quotation marks inside print()"
+          teach: >
+            The print() function is how you display things in Python.
+            To print text, you put a message in quotation marks inside
+            the parentheses: print("Hello world!"). The quotation marks
+            tell Python this is text (called a string), not code.
+          verify_question: >
+            How do you display the text "Hello world!" in Python?
+          verify_accept:
+            - "print with quotation marks"
+            - "print('Hello world!') or print(\"Hello world!\")"
+            - "Use the print function with a string"
+          teaching_components:
+            - type: "code-with-terminal"
+              description: "Shows a print statement with a Run button. When clicked, the terminal shows the output. Reference this: explain that print() sends output to the screen and strings need quotation marks."
+              props:
+                language: "python"
+                caption: "Your first Python statement"
+                code: "print(\"Hello world!\")"
+                outputLines:
+                  - type: "input"
+                    text: "print(\"Hello world!\")"
+                  - type: "output"
+                    text: "Hello world!"
+          deck_variants:
+            - type: quiz
+              concepts: [print-function]
+              question: "Which function displays output in Python?"
+              options:
+                - label: "print()"
+                  correct: true
+                - label: "output()"
+                - label: "display()"
+                - label: "show()"
+            - type: fill-blank
+              concepts: [print-string-syntax]
+              sentence: "To print text in Python, wrap it in ___ inside print()."
+              answer: "quotation marks"
+            - type: drag-match
+              concepts: [print-function, print-string-syntax]
+              pairs:
+                - left: "print(\"Hi\")"
+                  right: "Displays Hi"
+                - left: "print(42)"
+                  right: "Displays 42"
+                - left: "\"Hello\""
+                  right: "A string value"
+
+        - id: "print-numbers-and-arithmetic"
+          order: 2
+          points: 2
+          concepts:
+            - id: "print-numbers"
+              detail: "print() can display numbers without quotation marks"
+            - id: "arithmetic-in-print"
+              detail: "Python evaluates arithmetic expressions inside print() and displays the result"
+          teach: >
+            You can also print numbers without quotation marks: print(7)
+            outputs 7. Even better, Python can do maths inside print().
+            print(5 + 3) outputs 8. It evaluates the expression first,
+            then displays the result.
+          verify_question: >
+            What happens when you run print(5 + 3)?
+          verify_accept:
+            - "It outputs 8"
+            - "Python evaluates the expression and prints the result"
+            - "It calculates 5 + 3 and displays 8"
+          teaching_components:
+            - type: "code-with-terminal"
+              description: "Shows printing numbers and arithmetic with output. Reference this: point out that numbers don't need quotes and Python calculates before displaying."
+              props:
+                language: "python"
+                caption: "Printing numbers and arithmetic"
+                code: "print(7)\nprint(5 + 3)\nprint(10 * 2)\nprint(15 / 3)"
+                outputLines:
+                  - type: "output"
+                    text: "7"
+                  - type: "output"
+                    text: "8"
+                  - type: "output"
+                    text: "20"
+                  - type: "output"
+                    text: "5.0"
+          deck_variants:
+            - type: quiz
+              concepts: [print-numbers]
+              question: "How do you print the number 7 in Python?"
+              options:
+                - label: "print(7)"
+                  correct: true
+                - label: "print(\"7\")"
+                - label: "display(7)"
+                - label: "output 7"
+            - type: fill-blank
+              concepts: [arithmetic-in-print]
+              sentence: "print(5 + 3) outputs ___ because Python evaluates the expression first."
+              answer: "8"
+            - type: short-answer
+              concepts: [print-numbers, arithmetic-in-print]
+              question: "What does print(10 * 2) output?"
+              answer: "20"
+
+        - id: "operator-precedence"
+          order: 3
+          points: 2
+          concepts:
+            - id: "precedence-rule"
+              detail: "Multiplication and division happen before addition and subtraction"
+            - id: "precedence-example"
+              detail: "5 + 4 * 3 equals 17 (not 27) because 4 * 3 is evaluated first"
+          teach: >
+            When an expression has multiple operators, Python follows
+            mathematical order of operations. Multiplication (*) and
+            division (/) happen before addition (+) and subtraction (-).
+            So print(5 + 4 * 3) gives 17, because 4 * 3 = 12 happens
+            first, then 5 + 12 = 17. Not 27.
+          verify_question: >
+            What does print(5 + 4 * 3) output, and why?
+          verify_accept:
+            - "17 because multiplication happens before addition"
+            - "17, 4 * 3 = 12 first then 5 + 12"
+          teaching_components:
+            - type: "code-with-terminal"
+              description: "Shows operator precedence. Reference this: walk through why 5 + 4 * 3 equals 17, not 27."
+              props:
+                language: "python"
+                caption: "What does this output?"
+                code: "print(5 + 4 * 3)"
+                outputLines:
+                  - type: "input"
+                    text: "print(5 + 4 * 3)"
+                  - type: "output"
+                    text: "17"
+                terminalLabel: "Python Shell"
+          deck_variants:
+            - type: quiz
+              concepts: [precedence-rule]
+              question: "What does print(5 + 4 * 3) output?"
+              options:
+                - label: "17"
+                  correct: true
+                - label: "27"
+                - label: "32"
+                - label: "12"
+            - type: fill-blank
+              concepts: [precedence-example]
+              sentence: "In 5 + 4 * 3, Python evaluates ___ first because multiplication has higher precedence."
+              answer: "4 * 3"
+
+    - id: "variables"
+      title: "Variables"
+      order: 2
+
+      granules:
+        - id: "creating-variables"
+          order: 1
+          points: 2
+          concepts:
+            - id: "assignment-statement"
+              detail: "A variable is created with an assignment statement: variable_name = value"
+            - id: "variable-as-name"
+              detail: "A variable is a name that points to a value, and the value can change"
+          teach: >
+            A variable is a name that stores a value. You create one with
+            an assignment statement: x = 7. The name goes on the left,
+            the value on the right, with = in between. After this, x holds
+            the value 7, and you can use x wherever you would use 7.
+          verify_question: >
+            How do you create a variable called x with the value 7?
+          verify_accept:
+            - "x = 7"
+            - "Assignment statement with equals sign"
+          teaching_components:
+            - type: "code-with-terminal"
+              description: "Shows creating a variable and printing it. Reference this: explain the assignment statement pattern."
+              props:
+                language: "python"
+                caption: "Creating a variable"
+                code: "x = 7\nprint(x)"
+                terminalLabel: "Python Shell"
+                outputLines:
+                  - type: "input"
+                    text: "x = 7"
+                  - type: "input"
+                    text: "print(x)"
+                  - type: "output"
+                    text: "7"
+          deck_variants:
+            - type: quiz
+              concepts: [assignment-statement]
+              question: "Which statement creates a variable x with value 7?"
+              options:
+                - label: "x = 7"
+                  correct: true
+                - label: "var x = 7"
+                - label: "7 = x"
+                - label: "x == 7"
+            - type: fill-blank
+              concepts: [variable-as-name]
+              sentence: "A variable is a ___ that points to a value."
+              answer: "name"
+
+        - id: "using-and-updating-variables"
+          order: 2
+          points: 2
+          concepts:
+            - id: "using-variables-in-expressions"
+              detail: "Variables can be used in expressions: y = x + 1"
+            - id: "updating-variables"
+              detail: "A variable's value can be changed with a new assignment: my_age = my_age + 1"
+          teach: >
+            Variables aren't fixed. You can use them in expressions to
+            create new variables: y = x + 1. And you can update a variable
+            by reassigning it: my_age = my_age + 1. This takes the current
+            value of my_age, adds 1, and stores the result back in my_age.
+          verify_question: >
+            If my_age is 21, what is my_age after running my_age = my_age + 1?
+          verify_accept:
+            - "22"
+            - "It becomes 22"
+            - "The value increments to 22"
+          teaching_components:
+            - type: "code-with-terminal"
+              description: "Shows using variables in expressions and updating them. Reference this: trace through the values step by step."
+              props:
+                language: "python"
+                caption: "Using and updating variables"
+                code: "x = 7\ny = x + 1\nprint(y)\n\nmy_age = 21\nmy_age = my_age + 1\nprint(my_age)"
+                outputLines:
+                  - type: "output"
+                    text: "8"
+                  - type: "output"
+                    text: "22"
+          deck_variants:
+            - type: quiz
+              concepts: [updating-variables]
+              question: "If my_age is 21, what is my_age after my_age = my_age + 1?"
+              options:
+                - label: "22"
+                  correct: true
+                - label: "21"
+                - label: "1"
+                - label: "Error"
+            - type: short-answer
+              concepts: [using-variables-in-expressions]
+              question: "If x = 7, what does y = x + 1 store in y?"
+              answer: "8"
+
+        - id: "variable-naming-rules"
+          order: 3
+          points: 2
+          concepts:
+            - id: "naming-conventions"
+              detail: "Variable names should be unique, meaningful, start with a letter, and use snake_case"
+            - id: "naming-restrictions"
+              detail: "Variable names cannot start with a number and are case-sensitive"
+          teach: >
+            Good variable names matter. Use meaningful names like
+            first_name instead of x. Python rules: names must start
+            with a letter (not a number), use lowercase with underscores
+            between words (snake_case), and each name must be unique.
+            2name is invalid. first_name is good.
+          verify_question: >
+            Which of these is a valid Python variable name: 2name, first_name, or First Name?
+          verify_accept:
+            - "first_name"
+            - "first_name because it starts with a letter and uses snake_case"
+          teaching_components:
+            - type: "comparison"
+              description: "Good vs bad variable names. Reference this: explain why each is good or bad."
+              props:
+                title: "Variable Naming"
+                headers: ["Valid", "Invalid"]
+                items:
+                  - label: "Examples"
+                    values: ["first_name, my_age, x", "2name, First Name, my-age"]
+                  - label: "Rule"
+                    values: ["Start with letter, snake_case", "No numbers first, no spaces, no hyphens"]
+          deck_variants:
+            - type: quiz
+              concepts: [naming-conventions]
+              question: "Which is a valid Python variable name?"
+              options:
+                - label: "first_name"
+                  correct: true
+                - label: "2name"
+                - label: "First Name"
+                - label: "my-age"
+            - type: drag-match
+              concepts: [naming-conventions, naming-restrictions]
+              pairs:
+                - left: "first_name"
+                  right: "Valid"
+                - left: "2name"
+                  right: "Invalid — starts with number"
+                - left: "my_age"
+                  right: "Valid"
+                - left: "First Name"
+                  right: "Invalid — has a space"
+
+    - id: "understanding-errors"
+      title: "Understanding Errors"
+      order: 3
+
+      granules:
+        - id: "syntax-errors"
+          order: 1
+          points: 1
+          concepts:
+            - id: "syntax-error-meaning"
+              detail: "Syntax errors are mistakes in code structure, often caused by typos like missing quotes or brackets"
+          teach: >
+            Syntax errors happen when you break Python's rules for how
+            code should be written. Missing a quotation mark, forgetting
+            a bracket, or putting two operators next to each other.
+            Python catches these before running your code and tells you
+            where the problem is.
+          verify_question: >
+            What causes a syntax error in Python?
+          verify_accept:
+            - "Mistakes in code structure"
+            - "Typos like missing quotes or brackets"
+            - "Breaking Python's rules for how code is written"
+          teaching_components:
+            - type: "code-with-terminal"
+              description: "Shows a syntax error. Reference this: point out the missing opening quote and explain what the error message means."
+              props:
+                language: "python"
+                caption: "Spot the error"
+                code: "print(Hello World\")"
+                terminalLabel: "Python Shell"
+                outputLines:
+                  - type: "input"
+                    text: "print(Hello World\")"
+                  - type: "error"
+                    text: "SyntaxError: unterminated string literal"
+          deck_variants:
+            - type: quiz
+              concepts: [syntax-error-meaning]
+              question: "What causes a SyntaxError?"
+              options:
+                - label: "Mistakes in code structure like missing quotes"
+                  correct: true
+                - label: "Using the wrong variable name"
+                - label: "Dividing by zero"
+                - label: "Running out of memory"
+            - type: fill-blank
+              concepts: [syntax-error-meaning]
+              sentence: "A ___ error happens when you break Python's rules for how code is written."
+              answer: "syntax"
+
+        - id: "semantic-errors"
+          order: 2
+          points: 1
+          concepts:
+            - id: "semantic-error-meaning"
+              detail: "Semantic errors mean the code runs but does something wrong, like using an undefined variable (NameError)"
+          teach: >
+            Semantic errors are trickier. Your code looks correct but
+            does something you didn't intend. A common one is using a
+            variable you never created, which gives a NameError. The
+            code print(2 * crash) fails if crash doesn't exist.
+          verify_question: >
+            What happens if you try to use a variable that hasn't been defined?
+          verify_accept:
+            - "NameError"
+            - "Python gives an error because the variable doesn't exist"
+            - "You get a semantic error or NameError"
+          teaching_components:
+            - type: "code-with-terminal"
+              description: "Shows a NameError from an undefined variable. Reference this: explain why the error happens and how to fix it."
+              props:
+                language: "python"
+                caption: "What happens here?"
+                code: "print(2 * crash)"
+                terminalLabel: "Python Shell"
+                outputLines:
+                  - type: "input"
+                    text: "print(2 * crash)"
+                  - type: "error"
+                    text: "NameError: name 'crash' is not defined"
+          deck_variants:
+            - type: quiz
+              concepts: [semantic-error-meaning]
+              question: "What error do you get if you use a variable that hasn't been defined?"
+              options:
+                - label: "NameError"
+                  correct: true
+                - label: "SyntaxError"
+                - label: "TypeError"
+                - label: "ValueError"
+            - type: drag-match
+              concepts: [syntax-error-meaning, semantic-error-meaning]
+              pairs:
+                - left: "Missing quotation mark"
+                  right: "SyntaxError"
+                - left: "Undefined variable"
+                  right: "NameError"
+                - left: "Code structure mistake"
+                  right: "SyntaxError"
+                - left: "Code runs but does wrong thing"
+                  right: "Semantic error"
+
+  glossary:
+    - term: "print"
+      aliases: ["print()", "print function", "print statement"]
+      definition: >
+        A built-in Python function that displays output to the screen.
+        Usage: print("text") for strings, print(42) for numbers.
+
+    - term: "string"
+      aliases: ["strings", "text"]
+      definition: >
+        A sequence of characters enclosed in quotation marks, like "Hello".
+        Strings represent text in Python.
+
+    - term: "variable"
+      aliases: ["variables"]
+      definition: >
+        A name that stores a value. Created with an assignment statement
+        like x = 7. The value can change during program execution.
+
+    - term: "assignment statement"
+      aliases: ["assignment"]
+      definition: >
+        A statement that creates or updates a variable. Format:
+        variable_name = value. For example, my_age = 21.
+
+    - term: "expression"
+      aliases: ["expressions"]
+      definition: >
+        A combination of values, variables, and operators that Python
+        evaluates to produce a result. For example, 5 + 3 or x * 2.
+
+    - term: "operator"
+      aliases: ["operators"]
+      definition: >
+        Symbols that perform operations on values. Arithmetic operators
+        include + (add), - (subtract), * (multiply), / (divide).
+
+    - term: "syntax error"
+      aliases: ["syntax errors", "SyntaxError"]
+      definition: >
+        An error caused by incorrectly structured code, like missing
+        quotes or brackets. Python catches these before running.
+
+    - term: "semantic error"
+      aliases: ["semantic errors", "NameError"]
+      definition: >
+        An error where code is syntactically correct but does something
+        unintended, like using a variable that hasn't been defined.
+
+    - term: "snake_case"
+      definition: >
+        A naming convention where words are lowercase and separated by
+        underscores. Example: my_first_variable. Used for variable
+        and function names in Python.

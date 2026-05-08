@@ -1,0 +1,50 @@
+.kasm-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.kasm-greet {
+  flex: 1;
+  min-width: 0;
+  margin: 0 12px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--fg-primary);
+}
+
+.kasm-greet-typed { display: inline; }
+.kasm-greet-muted { color: var(--fg-muted); font-weight: 500; }
+
+.kasm-greet-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+  vertical-align: -2px;
+  margin-left: 1px;
+  animation: kasm-caret-blink 0.8s steps(2) infinite;
+}
+.kasm-greet-caret.done { display: none; }
+@keyframes kasm-caret-blink { 50% { opacity: 0; } }
+
+.kasm-profile-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-inset);
+  border: 1px solid var(--divider);
+  color: var(--fg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+.kasm-profile-btn:active { transform: scale(0.96); }

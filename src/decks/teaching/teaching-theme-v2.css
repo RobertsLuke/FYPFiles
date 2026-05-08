@@ -1,0 +1,97 @@
+/* Teaching components v2 — inline-in-chat card styling tweaks */
+
+.message-components [class^="teaching-"],
+.message-components [class*=" teaching-"] {
+  padding: 14px !important;
+  color: var(--fg-primary);
+}
+
+.message-components [class^="teaching-"] h4,
+.message-components [class^="teaching-"] h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--fg-primary);
+  margin-bottom: 6px;
+}
+
+.message-components [class^="teaching-"] p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg-primary);
+}
+
+/* Component-type eyebrow label (if any component renders a type tag) */
+.message-components .comp-type,
+.message-components .teaching-type {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Quiz options (when rendered inline) */
+.message-components .teaching-quiz .option,
+.message-components .teaching-quiz button.option {
+  background: var(--bg-inset);
+  border: 1px solid var(--divider);
+  color: var(--fg-primary);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.message-components .teaching-quiz .option.correct,
+.message-components .teaching-quiz .option.is-correct {
+  background: color-mix(in srgb, var(--ok) 14%, var(--bg-inset));
+  border-color: var(--ok);
+  color: var(--ok);
+  font-weight: 600;
+}
+.message-components .teaching-quiz .option.wrong,
+.message-components .teaching-quiz .option.is-wrong {
+  background: color-mix(in srgb, var(--err) 14%, var(--bg-inset));
+  border-color: var(--err);
+  color: var(--err);
+}
+
+/* Callout variants */
+.message-components .teaching-callout.info    { border-left: 3px solid var(--accent) !important; background: color-mix(in srgb, var(--accent) 10%, var(--bg-raised)) !important; }
+.message-components .teaching-callout.tip     { border-left: 3px solid var(--ok) !important;     background: color-mix(in srgb, var(--ok) 10%, var(--bg-raised)) !important; }
+.message-components .teaching-callout.warn,
+.message-components .teaching-callout.warning { border-left: 3px solid var(--warn) !important;   background: color-mix(in srgb, var(--warn) 12%, var(--bg-raised)) !important; }
+
+/* Key fact */
+.message-components .teaching-keyfact,
+.message-components .teaching-key-fact {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-raised)) !important;
+  border-left: 3px solid var(--accent) !important;
+}
+
+/* Code block */
+.message-components .teaching-code pre,
+.message-components .teaching-code code {
+  background: var(--code-bg) !important;
+  color: var(--code-fg) !important;
+  border-radius: 10px;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Progress bar inside Teaching Progress */
+.message-components .teaching-progress .bar,
+.message-components .teaching-progress .progress-bar {
+  background: var(--bg-inset) !important;
+  border-radius: 3px;
+}
+.message-components .teaching-progress .fill,
+.message-components .teaching-progress .progress-fill {
+  background: var(--accent) !important;
+  border-radius: 3px;
+}

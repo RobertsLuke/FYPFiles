@@ -1,0 +1,413 @@
+lesson:
+  id: "python-functions-loops"
+  title: "Python: Functions, Input, and Loops"
+
+  total_points: 13
+  grounding_threshold: 0.80
+  lesson_type: coding
+
+  nodes:
+    - id: "functions"
+      title: "Functions"
+      order: 1
+
+      granules:
+        - id: "defining-functions"
+          order: 1
+          points: 2
+          concepts:
+            - id: "def-keyword"
+              detail: "Functions are defined using the def keyword, followed by the function name and parentheses"
+            - id: "indentation-matters"
+              detail: "The code inside a function must be indented. Indentation shows what belongs to the function."
+          teach: >
+            A function is a reusable block of code. You define one with
+            the def keyword, give it a name, add parentheses, and a colon.
+            Everything indented underneath belongs to that function.
+            def say_hello(): followed by an indented print("Hello World")
+            creates a function that prints Hello World when called.
+          verify_question: >
+            How do you define a function called say_hello in Python?
+          verify_accept:
+            - "def say_hello():"
+            - "Use def keyword followed by function name and parentheses"
+            - "def keyword, function name, parentheses, colon, indented body"
+          teaching_components:
+            - type: "code"
+              description: "Shows a function definition. Reference this: point out the def keyword, name, parentheses, colon, and indentation."
+              props:
+                language: "python"
+                caption: "Defining a function"
+                code: "def say_hello():\n    print(\"Hello World\")\n\n# The function exists but hasn't run yet.\n# The indented print belongs to the function."
+          deck_variants:
+            - type: quiz
+              concepts: [def-keyword]
+              question: "Which keyword defines a function in Python?"
+              options:
+                - label: "def"
+                  correct: true
+                - label: "function"
+                - label: "func"
+                - label: "define"
+            - type: fill-blank
+              concepts: [indentation-matters]
+              sentence: "Code inside a function must be ___ to show it belongs to the function."
+              answer: "indented"
+
+        - id: "calling-functions"
+          order: 2
+          points: 2
+          concepts:
+            - id: "function-call-syntax"
+              detail: "You call a function by writing its name followed by parentheses: say_hello()"
+            - id: "define-vs-call"
+              detail: "Defining a function doesn't run it. You must call it separately to execute the code inside."
+          teach: >
+            Defining a function doesn't run it. It just stores it for
+            later. To actually run it, you call it by writing its name
+            with parentheses: say_hello(). That's when the indented
+            code inside the function actually executes.
+          verify_question: >
+            How do you call a function called say_hello?
+          verify_accept:
+            - "say_hello()"
+            - "Write the function name with parentheses"
+          teaching_components:
+            - type: "code"
+              description: "Shows defining then calling a function. Reference this: distinguish between the definition (just saves it) and the call (actually runs it)."
+              props:
+                language: "python"
+                caption: "Defining vs calling"
+                code: "def say_hello():          # This DEFINES it\n    print(\"Hello World\")\n\ndef say_bye():            # Another function\n    print(\"Goodbye Mars\")\n\nsay_hello()               # This CALLS it\nsay_bye()                 # This calls the other one"
+          deck_variants:
+            - type: quiz
+              concepts: [define-vs-call]
+              question: "Does defining a function run the code inside it?"
+              options:
+                - label: "No — you must call it separately"
+                  correct: true
+                - label: "Yes — it runs immediately"
+                - label: "Only if it has no parameters"
+            - type: fill-blank
+              concepts: [function-call-syntax]
+              sentence: "To call a function named greet, you write ___."
+              answer: "greet()"
+            - type: drag-match
+              concepts: [def-keyword, function-call-syntax]
+              pairs:
+                - left: "def say_hello():"
+                  right: "Defines the function"
+                - left: "say_hello()"
+                  right: "Calls the function"
+                - left: "print(\"Hi\")"
+                  right: "Body of the function"
+
+    - id: "user-input"
+      title: "User Input and Type Conversion"
+      order: 2
+
+      granules:
+        - id: "input-function"
+          order: 1
+          points: 2
+          concepts:
+            - id: "input-gets-text"
+              detail: "The input() function pauses the program and waits for the user to type something"
+            - id: "input-returns-string"
+              detail: "input() always returns a string, even if the user types a number"
+          teach: >
+            The input() function lets your program ask the user for
+            information. It displays a prompt message and waits for
+            them to type something and press enter. What they type
+            comes back as text (a string), even if they type a number.
+          verify_question: >
+            What does the input() function do, and what type does it return?
+          verify_accept:
+            - "It asks the user for input and returns a string"
+            - "Pauses the program, waits for user to type, returns text/string"
+          teaching_components:
+            - type: "code"
+              description: "Shows input() getting user data. Reference this: explain that the result is always a string."
+              props:
+                language: "python"
+                caption: "Getting user input"
+                code: "name = input(\"What is your name? \")\nprint(\"Hello\", name)\n\n# When you run this:\n# What is your name? Alice\n# Hello Alice"
+          deck_variants:
+            - type: quiz
+              concepts: [input-returns-string]
+              question: "What type does input() always return?"
+              options:
+                - label: "String"
+                  correct: true
+                - label: "Integer"
+                - label: "Float"
+                - label: "Boolean"
+            - type: fill-blank
+              concepts: [input-gets-text]
+              sentence: "The ___ function pauses the program and waits for the user to type something."
+              answer: "input()"
+
+        - id: "type-conversion"
+          order: 2
+          points: 2
+          concepts:
+            - id: "float-conversion"
+              detail: "float() converts a string to a decimal number"
+            - id: "int-conversion"
+              detail: "int() converts a string to a whole number"
+          teach: >
+            Since input() returns a string, you can't do maths with it
+            directly. You need to convert it. float() turns text into
+            a decimal number. int() turns text into a whole number.
+            kilos = float(input("Enter kilos: ")) asks the user, then
+            converts their answer to a decimal in one step.
+          verify_question: >
+            How do you convert user input to a number you can do maths with?
+          verify_accept:
+            - "Use float() or int() to convert the string"
+            - "float(input(...)) converts to decimal"
+            - "Wrap input() in float() or int()"
+          teaching_components:
+            - type: "code"
+              description: "Shows the input-convert-use pattern. Reference this: walk through the kilos_to_ounces example step by step."
+              props:
+                language: "python"
+                caption: "Converting input to numbers"
+                code: "# String input - can't do maths:\nage_text = input(\"Enter age: \")  # returns \"25\"\n\n# Convert to number:\nage = int(input(\"Enter age: \"))  # returns 25\n\n# Full example:\ndef kilos_to_ounces():\n    kilos = float(input(\"Enter kg: \"))\n    ounces = 35.274 * kilos\n    print(\"Ounces:\", ounces)"
+          deck_variants:
+            - type: drag-match
+              concepts: [float-conversion, int-conversion]
+              pairs:
+                - left: "float()"
+                  right: "Converts to decimal number"
+                - left: "int()"
+                  right: "Converts to whole number"
+                - left: "input()"
+                  right: "Returns a string"
+            - type: quiz
+              concepts: [float-conversion]
+              question: "Which converts \"3.14\" to a number you can do maths with?"
+              options:
+                - label: "float(\"3.14\")"
+                  correct: true
+                - label: "int(\"3.14\")"
+                - label: "str(3.14)"
+                - label: "num(\"3.14\")"
+
+        - id: "comments"
+          order: 3
+          points: 1
+          concepts:
+            - id: "comment-syntax"
+              detail: "Comments start with # and are ignored by Python. They explain code for humans."
+          teach: >
+            Comments start with # and Python ignores everything after
+            it on that line. They're for humans, not the computer.
+            Use them to explain what your code does, especially anything
+            that isn't obvious.
+          verify_question: >
+            How do you write a comment in Python?
+          verify_accept:
+            - "Start the line with # or put # after code"
+            - "Use the hashtag symbol"
+            - "# followed by text"
+          teaching_components:
+            - type: "code"
+              description: "Shows comments in context. Reference this: point out that comments explain the code but don't affect what it does."
+              props:
+                language: "python"
+                caption: "Comments"
+                code: "# This is a comment - Python ignores it\n\n# A simple conversion program\ndef kilos_to_ounces():\n    kilos = float(input(\"Enter kg: \"))  # get input\n    ounces = 35.274 * kilos             # convert\n    print(\"Ounces:\", ounces)            # display"
+          deck_variants:
+            - type: fill-blank
+              concepts: [comment-syntax]
+              sentence: "Comments in Python start with the ___ symbol."
+              answer: "#"
+            - type: quiz
+              concepts: [comment-syntax]
+              question: "What happens when Python encounters a # in your code?"
+              options:
+                - label: "It ignores everything after it on that line"
+                  correct: true
+                - label: "It prints the text after it"
+                - label: "It causes an error"
+                - label: "It creates a heading"
+
+    - id: "loops"
+      title: "Loops"
+      order: 3
+
+      granules:
+        - id: "range-function"
+          order: 1
+          points: 1
+          concepts:
+            - id: "range-generates-numbers"
+              detail: "range(n) generates a sequence of numbers from 0 to n-1"
+          teach: >
+            range(5) generates the numbers 0, 1, 2, 3, 4. It starts
+            at 0 and stops before the number you give it. So range(5)
+            gives you 5 numbers but the highest is 4, not 5. You can
+            see the full list with list(range(5)).
+          verify_question: >
+            What numbers does range(5) produce?
+          verify_accept:
+            - "0, 1, 2, 3, 4"
+            - "Numbers from 0 to 4"
+            - "Five numbers starting from 0"
+          teaching_components:
+            - type: "code"
+              description: "Shows range() output. Reference this: emphasise that it starts at 0 and stops BEFORE the number."
+              props:
+                language: "python"
+                caption: "The range() function"
+                code: "list(range(5))    # [0, 1, 2, 3, 4]\nlist(range(3))    # [0, 1, 2]\nlist(range(10))   # [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+          deck_variants:
+            - type: quiz
+              concepts: [range-generates-numbers]
+              question: "What does range(5) produce?"
+              options:
+                - label: "0, 1, 2, 3, 4"
+                  correct: true
+                - label: "1, 2, 3, 4, 5"
+                - label: "0, 1, 2, 3, 4, 5"
+                - label: "5"
+            - type: fill-blank
+              concepts: [range-generates-numbers]
+              sentence: "range(n) starts at 0 and stops ___ the number you give it."
+              answer: "before"
+
+        - id: "for-loops"
+          order: 2
+          points: 2
+          concepts:
+            - id: "for-loop-syntax"
+              detail: "A for loop repeats code for each value in a sequence: for i in range(5):"
+            - id: "loop-variable"
+              detail: "The loop variable (e.g., i) takes each value in the sequence one at a time"
+          teach: >
+            A for loop runs the same code repeatedly. for i in range(5):
+            means "run the indented code 5 times, with i being 0, then 1,
+            then 2, then 3, then 4". The loop variable i changes each
+            time around. The indented code is the body of the loop.
+          verify_question: >
+            What does the following code output? for i in range(3): print(i)
+          verify_accept:
+            - "0 then 1 then 2 on separate lines"
+            - "It prints 0, 1, 2"
+            - "Three lines: 0, 1, 2"
+          teaching_components:
+            - type: "code"
+              description: "Shows a for loop in action. Reference this: trace through each iteration showing what i equals."
+              props:
+                language: "python"
+                caption: "A for loop"
+                code: "for i in range(5):\n    print(i)\n\n# Output:\n# 0\n# 1\n# 2\n# 3\n# 4"
+          deck_variants:
+            - type: quiz
+              concepts: [for-loop-syntax]
+              question: "Which correctly writes a for loop that runs 3 times?"
+              options:
+                - label: "for i in range(3):"
+                  correct: true
+                - label: "for(i=0; i<3; i++):"
+                - label: "loop 3 times:"
+                - label: "for range(3):"
+            - type: short-answer
+              concepts: [loop-variable]
+              question: "In 'for i in range(3): print(i)', what values does i take?"
+              answer: "0, 1, 2"
+
+        - id: "loops-in-functions"
+          order: 3
+          points: 1
+          concepts:
+            - id: "combining-loops-and-functions"
+              detail: "Loops can go inside functions. The loop body is indented twice (once for the function, once for the loop)."
+          teach: >
+            You can put loops inside functions. The loop body gets
+            indented twice, once because it's inside the function
+            and once because it's inside the loop. A function called
+            count() with a for loop inside is a reusable counting tool.
+          verify_question: >
+            How does indentation work when a loop is inside a function?
+          verify_accept:
+            - "The loop body is indented twice"
+            - "Once for the function, once for the loop"
+            - "Double indentation"
+          teaching_components:
+            - type: "code"
+              description: "Shows a loop inside a function with double indentation. Reference this: point out the two levels of indentation."
+              props:
+                language: "python"
+                caption: "Loop inside a function"
+                code: "def count():\n    for i in range(5):    # indented once (in function)\n        print(i)          # indented twice (in loop, in function)\n\ncount()  # call it to run"
+          deck_variants:
+            - type: quiz
+              concepts: [combining-loops-and-functions]
+              question: "When a loop is inside a function, how many times is the loop body indented?"
+              options:
+                - label: "Twice — once for the function, once for the loop"
+                  correct: true
+                - label: "Once"
+                - label: "Three times"
+                - label: "It doesn't need indentation"
+            - type: fill-blank
+              concepts: [combining-loops-and-functions]
+              sentence: "A loop inside a function has ___ levels of indentation."
+              answer: "two"
+
+  glossary:
+    - term: "function"
+      aliases: ["functions", "def"]
+      definition: >
+        A reusable block of code defined with the def keyword.
+        Must be called to execute. Example: def say_hello():
+
+    - term: "function call"
+      aliases: ["calling a function", "call"]
+      definition: >
+        Running a function by writing its name followed by parentheses.
+        Example: say_hello() runs the say_hello function.
+
+    - term: "input"
+      aliases: ["input()", "input function"]
+      definition: >
+        A built-in function that pauses the program, displays a prompt,
+        and returns what the user types as a string.
+
+    - term: "float"
+      aliases: ["float()", "decimal"]
+      definition: >
+        A number with a decimal point. The float() function converts
+        a string to a decimal number.
+
+    - term: "int"
+      aliases: ["int()", "integer"]
+      definition: >
+        A whole number without a decimal point. The int() function
+        converts a string to a whole number.
+
+    - term: "comment"
+      aliases: ["comments", "#"]
+      definition: >
+        Text preceded by # that Python ignores. Used to explain code
+        for human readers without affecting program behaviour.
+
+    - term: "for loop"
+      aliases: ["for loops", "loop", "loops"]
+      definition: >
+        A statement that repeats code for each value in a sequence.
+        Syntax: for variable in range(n): followed by indented code.
+
+    - term: "range"
+      aliases: ["range()"]
+      definition: >
+        A built-in function that generates a sequence of numbers.
+        range(5) produces 0, 1, 2, 3, 4.
+
+    - term: "indentation"
+      aliases: ["indent"]
+      definition: >
+        Spaces at the start of a line that show code structure in Python.
+        Code inside functions and loops must be indented.

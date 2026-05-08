@@ -1,0 +1,17 @@
+.kasm-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-style: solid;
+  border-color: var(--fg-primary);
+  color: var(--fg-primary);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.kasm-logo-sm { height: 28px; border-width: 2px; border-radius: 8px; font-size: 18px; }
+.kasm-logo-md { height: 34px; border-width: 2px; border-radius: 9px; font-size: 22px; }
+.kasm-logo-lg { height: 56px; border-width: 3px; border-radius: 14px; font-size: 38px; }

@@ -1,0 +1,10 @@
+.kasm-coming-soon {
+  margin: 40px 8px 0;
+  padding: 40px 18px;
+  text-align: center;
+  border: 1px dashed var(--divider);
+  border-radius: 16px;
+  color: var(--fg-muted);
+}
+.kasm-coming-soon .t { font-size: 15px; font-weight: 700; color: var(--fg-primary); margin-bottom: 6px; }
+.kasm-coming-soon .s { font-size: 12px; line-height: 1.5; }

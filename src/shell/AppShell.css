@@ -1,0 +1,17 @@
+.kasm-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg-page);
+  color: var(--fg-primary);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.kasm-page {
+  flex: 1;
+  padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 92px);
+  overflow-y: auto;
+}
+.kasm-page.no-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

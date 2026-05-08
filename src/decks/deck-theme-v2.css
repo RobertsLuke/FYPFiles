@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Deck Theme v2 — Classic Stack A (visual overrides only)
+   Scoped via .deck-theme-v2 wrapper. Keeps all existing animations/physics.
+   ========================================================================== */
+
+.deck-theme-v2 {
+  /* Local design tokens override the global theme just for the deck area */
+  --dt2-bg-page:      #08080c;
+  --dt2-bg-raised:    #1a1a22;
+  --dt2-bg-inset:     #121218;
+  --dt2-fg-primary:   #ffffff;
+  --dt2-fg-secondary: #c5c7d0;
+  --dt2-fg-muted:     #7a7d88;
+  --dt2-accent:       #4ea3ff;
+  --dt2-accent-soft:  rgba(78,163,255,0.15);
+  --dt2-divider:      rgba(255,255,255,0.08);
+  --dt2-shadow:       0 8px 30px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.25);
+  --dt2-shadow-card:  0 30px 70px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.35);
+  --dt2-r1: #ff6b6b;
+  --dt2-r2: #ff9f43;
+  --dt2-r3: #feca57;
+  --dt2-r4: #a8ea76;
+  --dt2-r5: #7dffb4;
+}
+
+:root[data-theme="light"] .deck-theme-v2,
+.deck-theme-v2[data-theme="light"],
+.light .deck-theme-v2 {
+  --dt2-bg-page:      #f4f5f8;
+  --dt2-bg-raised:    #ffffff;
+  --dt2-bg-inset:     #eef0f4;
+  --dt2-fg-primary:   #0d0e12;
+  --dt2-fg-secondary: #4a4d55;
+  --dt2-fg-muted:     #8a8d94;
+  --dt2-accent:       #0073ff;
+  --dt2-accent-soft:  rgba(0,115,255,0.12);
+  --dt2-divider:      rgba(0,0,0,0.07);
+  --dt2-shadow:       0 8px 32px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --dt2-shadow-card:  0 20px 50px rgba(0,0,0,0.12), 0 4px 10px rgba(0,0,0,0.06);
+  --dt2-r1: #ef4444;
+  --dt2-r2: #f59e0b;
+  --dt2-r3: #eab308;
+  --dt2-r4: #84cc16;
+  --dt2-r5: #19c37d;
+}
+
+/* Also map to the existing global vars consumed by the card/rating styles */
+.deck-theme-v2 {
+  --bg-primary:   var(--dt2-bg-page);
+  --bg-secondary: var(--dt2-bg-raised);
+  --bg-tertiary:  var(--dt2-bg-inset);
+
+  --text-primary:   var(--dt2-fg-primary);
+  --text-secondary: var(--dt2-fg-secondary);
+  --text-tertiary:  var(--dt2-fg-muted);
+
+  --accent: var(--dt2-accent);
+
+  --card-bg:          var(--dt2-bg-raised);
+  --card-bg-elevated: var(--dt2-bg-raised);
+  --card-border:      var(--dt2-divider);
+  --card-text:           var(--dt2-fg-primary);
+  --card-text-secondary: var(--dt2-fg-secondary);
+  --card-radius: 22px;
+  --card-shadow-1: rgba(0,0,0,0.15);
+  --card-shadow-2: rgba(0,0,0,0.35);
+}
+
+/* ── Page shell ───────────────────────────────────────────────────────── */
+.deck-theme-v2 .deck-player {
+  padding: 20px 18px 32px;
+  background: var(--dt2-bg-page);
+  color: var(--dt2-fg-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.deck-theme-v2 .deck-header {
+  max-width: 420px;
+  margin: 6px auto 10px;
+  gap: 12px;
+  align-items: center;
+}
+
+.deck-theme-v2 .deck-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--dt2-fg-primary);
+}
+
+.deck-theme-v2 .deck-progress {
+  font-size: 0.8rem;
+  color: var(--dt2-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-theme-v2 .progress-current {
+  color: var(--dt2-fg-primary);
+  font-weight: 700;
+}
+
+/* ── Progress bar ─────────────────────────────────────────────────────── */
+.deck-theme-v2 .deck-progress-bar {
+  max-width: 420px;
+  height: 3px;
+  background: var(--dt2-bg-inset);
+  border-radius: 2px;
+  margin-bottom: 26px;
+}
+
+.deck-theme-v2 .deck-progress-fill {
+  background: var(--dt2-accent);
+  border-radius: 2px;
+  transition: width .35s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Card (visual refresh, animation untouched) ───────────────────────── */
+.deck-theme-v2 .deck-card .card-face {
+  background: var(--dt2-bg-raised);
+  border: 0.5px solid var(--dt2-divider);
+  box-shadow: var(--dt2-shadow-card);
+}
+
+.deck-theme-v2 .deck-card .card-face-front,
+.deck-theme-v2 .deck-card .card-face-back {
+  padding: 26px;
+  gap: 18px;
+}
+
+.deck-theme-v2 .card-text {
+  color: var(--dt2-fg-primary);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Question / prompt on front should feel editorial */
+.deck-theme-v2 .card-face-front .card-text,
+.deck-theme-v2 .card-face-front .question,
+.deck-theme-v2 .card-face-front h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--dt2-fg-primary);
+}
+
+/* Type eyebrow on cards — if a `.card-type` or label is rendered */
+.deck-theme-v2 .card-type,
+.deck-theme-v2 .card-face .card-header > span:first-child {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dt2-accent);
+}
+
+/* Flip hint */
+.deck-theme-v2 .card-hint,
+.deck-theme-v2 .flip-hint,
+.deck-theme-v2 .click-to-flip {
+  font-size: 0.72rem;
+  color: var(--dt2-fg-muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* ── Rating row ───────────────────────────────────────────────────────── */
+.deck-theme-v2 .self-rating {
+  border-top: 1px solid var(--dt2-divider);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+.deck-theme-v2 .rating-prompt {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dt2-fg-muted);
+  margin-bottom: 10px;
+}
+
+.deck-theme-v2 .rating-buttons { gap: 6px; }
+
+.deck-theme-v2 .rating-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: none;
+  background: var(--dt2-bg-inset);
+  color: var(--dt2-fg-primary);
+  transition: transform .2s cubic-bezier(.2,.9,.3,1.4), background .2s, box-shadow .2s;
+}
+
+.deck-theme-v2 .rating-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+}
+
+.deck-theme-v2 .rating-number {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.deck-theme-v2 .rating-label {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Color each rank — override regardless of any inline color/bg */
+.deck-theme-v2 .rating-btn[data-rating="1"],
+.deck-theme-v2 .rating-btn:nth-child(1) {
+  background: color-mix(in srgb, var(--dt2-r1) 18%, var(--dt2-bg-inset));
+  color: var(--dt2-r1);
+}
+.deck-theme-v2 .rating-btn[data-rating="2"],
+.deck-theme-v2 .rating-btn:nth-child(2) {
+  background: color-mix(in srgb, var(--dt2-r2) 18%, var(--dt2-bg-inset));
+  color: var(--dt2-r2);
+}
+.deck-theme-v2 .rating-btn[data-rating="3"],
+.deck-theme-v2 .rating-btn:nth-child(3) {
+  background: color-mix(in srgb, var(--dt2-r3) 18%, var(--dt2-bg-inset));
+  color: var(--dt2-r3);
+}
+.deck-theme-v2 .rating-btn[data-rating="4"],
+.deck-theme-v2 .rating-btn:nth-child(4) {
+  background: color-mix(in srgb, var(--dt2-r4) 18%, var(--dt2-bg-inset));
+  color: var(--dt2-r4);
+}
+.deck-theme-v2 .rating-btn[data-rating="5"],
+.deck-theme-v2 .rating-btn:nth-child(5) {
+  background: color-mix(in srgb, var(--dt2-r5) 18%, var(--dt2-bg-inset));
+  color: var(--dt2-r5);
+}
+
+/* Next / Finish button */
+.deck-theme-v2 .next-btn,
+.deck-theme-v2 .deck-next-btn,
+.deck-theme-v2 button.primary {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: none;
+  background: var(--dt2-accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px rgba(0,115,255,0.3);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.deck-theme-v2 .next-btn:disabled,
+.deck-theme-v2 .deck-next-btn:disabled {
+  background: var(--dt2-bg-inset);
+  color: var(--dt2-fg-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.deck-theme-v2 .next-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(0,115,255,0.4);
+}
+
+/* Synthesis badge */
+.deck-theme-v2 .synthesis-badge {
+  background: color-mix(in srgb, var(--dt2-r2) 22%, var(--dt2-bg-inset));
+  color: var(--dt2-r2);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+/* Summary screen */
+.deck-theme-v2 .deck-summary { color: var(--dt2-fg-primary); }
+.deck-theme-v2 .summary-stats .stat-value { color: var(--dt2-accent); }

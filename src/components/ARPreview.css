@@ -1,0 +1,589 @@
+.arpv {
+  --ok: #7dffb4;
+  --glass-tint: rgba(255, 255, 255, 0.08);
+  --edge: rgba(255, 255, 255, 0.18);
+  --edge-top: rgba(255, 255, 255, 0.55);
+  --blur: saturate(180%) blur(30px);
+  --shadow-float: 0 20px 50px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.25);
+  --inner-spec:
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    inset 0 0 0 0.5px rgba(255,255,255,0.18),
+    inset 0 -14px 30px rgba(255,255,255,0.05);
+  position: fixed;
+  inset: 0;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  z-index: 10000;
+  overflow: hidden;
+  pointer-events: none;
+}
+.arpv.arpv-transparent { background: transparent; }
+html.ar-transparent, body.ar-transparent, html.ar-transparent #root, body.ar-transparent #root {
+  background: transparent !important;
+}
+/* Individual interactive elements re-enable pointer events */
+.arpv .lg, .arpv button, .arpv .pulse-pill, .arpv .dock, .arpv .dock-btn, .arpv .close-btn, .arpv .camera-btn { pointer-events: auto; }
+
+.arpv .scene {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(255,220,150,0.45), transparent 48%),
+    radial-gradient(circle at 75% 60%, rgba(120,180,255,0.35), transparent 55%),
+    radial-gradient(circle at 50% 90%, rgba(168,85,247,0.35), transparent 60%);
+}
+
+.arpv .page-faux {
+  position: absolute;
+  top: 24%; left: 12%;
+  width: 76%; height: 42%;
+  background:
+    repeating-linear-gradient(0deg, rgba(60,40,20,0.15) 0 2px, transparent 2px 13px),
+    linear-gradient(180deg, #f1e6c8 0%, #d8c9a0 100%);
+  border-radius: 6px;
+  transform: perspective(900px) rotateX(16deg) rotateZ(-1.5deg);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.55);
+  opacity: 0.82;
+}
+.arpv .detection-outline {
+  position: absolute;
+  top: 24%; left: 12%;
+  width: 76%; height: 42%;
+  border: 1.5px solid rgba(125, 255, 180, 0.9);
+  border-radius: 6px;
+  transform: perspective(900px) rotateX(16deg) rotateZ(-1.5deg);
+  box-shadow: 0 0 40px rgba(125,255,180,0.3), inset 0 0 24px rgba(125,255,180,0.12);
+  z-index: 2;
+}
+
+/* KASM scanning mark (Sweep + Reticle) — goes inside the camera button
+   when the AR is in 'searching' mode */
+@property --arpv-sweep-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes arpv-sweep-rotate { to { --arpv-sweep-angle: 360deg; } }
+@keyframes arpv-reticle-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.06); opacity: 0.8; }
+}
+
+.arpv .scan-mark {
+  position: relative;
+  width: 58px; height: 58px;
+  color: #fff;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Proper K outline — the shell-logo treatment at badge size */
+  border: 2px solid #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.arpv .scan-mark .glyph {
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+}
+.arpv .scan-mark::before {
+  /* Rotating radar sweep, matte white, tightly clipped by the outline's
+     rounded corners via border-radius + overflow: hidden on the parent. */
+  content: "";
+  position: absolute; inset: 0;
+  background: conic-gradient(from var(--arpv-sweep-angle),
+    transparent 0deg,
+    rgba(255,255,255,0.75) 22deg,
+    rgba(255,255,255,0.95) 34deg,
+    transparent 105deg);
+  -webkit-mask: radial-gradient(circle, transparent 28%, #000 62%);
+          mask: radial-gradient(circle, transparent 28%, #000 62%);
+  animation: arpv-sweep-rotate 3.5s linear infinite;
+  opacity: 0.85;
+  filter: blur(0.4px);
+  z-index: 1;
+}
+/* Reticle removed — the outlined box is the visual anchor now. */
+
+/* Searching-mode button: kill the glass circle so the mark floats free */
+.arpv .camera-btn.searching.lg {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  width: auto; height: auto;
+}
+.arpv .camera-btn.searching.lg::before,
+.arpv .camera-btn.searching.lg::after {
+  display: none !important;
+}
+
+/* Close */
+.arpv .close-btn {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 16px) + 12px);
+  right: 16px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(20px);
+  border: 0.5px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 20;
+  cursor: pointer;
+}
+
+/* Liquid glass */
+.arpv .lg {
+  background: var(--glass-tint);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 0.5px solid var(--edge);
+  box-shadow: var(--shadow-float), var(--inner-spec);
+  position: relative;
+  overflow: hidden;
+}
+.arpv .lg::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--edge-top) 50%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+.arpv .lg::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 75%);
+  pointer-events: none;
+}
+
+/* Pulse */
+@keyframes arpv-breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.12); opacity: 0.85; }
+}
+@keyframes arpv-ring {
+  0%   { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.arpv .pulse-stack {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 16px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+}
+.arpv .pulse-pill {
+  transition: padding .35s cubic-bezier(.4,0,.2,1);
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  font-size: 12.5px; font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.arpv .pulse-pill .core {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px rgba(125,255,180,0.5);
+  position: relative;
+  flex-shrink: 0;
+  transition: width .35s cubic-bezier(.4,0,.2,1),
+              height .35s cubic-bezier(.4,0,.2,1),
+              box-shadow .35s ease;
+}
+.arpv .pulse-pill .core::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 6px; height: 3px;
+  border-left: 1.5px solid #04331e;
+  border-bottom: 1.5px solid #04331e;
+  transform: translate(-50%, -60%) rotate(-45deg);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.arpv .pulse-pill .core::after {
+  content: "";
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ok);
+  opacity: 0;
+  animation: arpv-ring 1.8s ease-out infinite;
+  transition: opacity .35s ease;
+}
+.arpv .pulse-pill.detected .core { animation: none; }
+.arpv .pulse-pill.detected .core::before { opacity: 1; }
+.arpv .pulse-pill.searching .core {
+  width: 8px; height: 8px;
+  animation: arpv-breathe 1.8s ease-in-out infinite;
+}
+.arpv .pulse-pill.searching .core::after { opacity: 1; }
+
+.arpv .pulse-pill .txt { transition: opacity .22s ease; display: inline-block; }
+.arpv .pulse-pill.swapping .txt { opacity: 0; }
+
+.arpv .sub-line {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: opacity .3s ease;
+}
+.arpv .sub-line.hidden { opacity: 0; pointer-events: none; }
+.arpv .sub-line b { color: #fff; font-weight: 700; }
+
+/* Dock */
+.arpv .dock {
+  position: absolute;
+  left: 14px; right: 14px;
+  bottom: calc(env(safe-area-inset-bottom, 20px) + 14px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 8px;
+  border-radius: 28px;
+  z-index: 5;
+}
+/* Dock sits over a detected page — stay airy, let the page show through */
+.arpv .dock.lg {
+  background: rgba(255,255,255,0.045);
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+  backdrop-filter: saturate(150%) blur(18px);
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+}
+.arpv .dock.lg::after { opacity: 0.5; }  /* soften the highlight sheen */
+.arpv .dock-slider {
+  position: absolute;
+  top: 8px; left: 8px;
+  width: 72px; height: 72px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+  transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+.arpv .dock-btn {
+  position: relative;
+  z-index: 1;
+  height: 72px;
+  border-radius: 20px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform .15s cubic-bezier(.2,.9,.3,1.4);
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+}
+.arpv .dock-btn:active { transform: scale(0.94); }
+.arpv .dock-btn svg {
+  width: 26px; height: 26px;
+  fill: rgba(255,255,255,0.88);
+  transition: all .2s;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35));
+}
+.arpv .dock-btn .lbl {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(255,255,255,0.75);
+  transition: color .2s;
+}
+.arpv .dock-btn.active svg { fill: #fff; filter: drop-shadow(0 0 8px rgba(255,255,255,0.6)); }
+.arpv .dock-btn.active .lbl { color: #fff; }
+
+/* Camera button (searching mode) */
+.arpv .camera-btn {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 20px) + 40px);
+  transform: translateX(-50%);
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+.arpv .camera-btn svg {
+  width: 34px; height: 34px;
+  fill: #fff;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+}
+@keyframes arpv-cam-breathe {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50%      { transform: translateX(-50%) scale(1.06); }
+}
+.arpv .camera-btn.searching { animation: arpv-cam-breathe 2.2s ease-in-out infinite; }
+
+/* Animations */
+@keyframes arpv-grow-in {
+  0%   { opacity: 0; transform: scale(0.75) translateY(8px); }
+  60%  { opacity: 1; transform: scale(1.04) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes arpv-shrink-out {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.75); }
+}
+@keyframes arpv-grow-cam {
+  0%   { opacity: 0; transform: translateX(-50%) scale(0.5); }
+  60%  { opacity: 1; transform: translateX(-50%) scale(1.08); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+@keyframes arpv-shrink-cam {
+  0%   { opacity: 1; transform: translateX(-50%) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+}
+.arpv .anim-grow { animation: arpv-grow-in 0.5s cubic-bezier(.2,.9,.3,1.4) both; }
+.arpv .anim-out  { animation: arpv-shrink-out 0.28s cubic-bezier(.5,0,.6,.5) both; }
+.arpv .cam-in    { animation: arpv-grow-cam 0.5s cubic-bezier(.2,.9,.3,1.4) both, arpv-cam-breathe 2.2s ease-in-out 0.5s infinite; }
+.arpv .cam-out   { animation: arpv-shrink-cam 0.3s cubic-bezier(.5,0,.6,.5) both; }
+.arpv .d1 { animation-delay: 0.08s; }
+.arpv .d2 { animation-delay: 0.16s; }
+.arpv .d3 { animation-delay: 0.24s; }
+.arpv .d4 { animation-delay: 0.32s; }
+.arpv .d5 { animation-delay: 0.40s; }
+
+.arpv .hidden-el { display: none !important; }
+
+/* ───────── Edge glow (Pulse Wave Thin) — active while searching ───────── */
+@keyframes arpv-glow-pulse-bg {
+  0%, 100% { background-position: 0% 0%; opacity: 0.85; }
+  50%      { background-position: 100% 100%; opacity: 1; }
+}
+.arpv .edge-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.arpv .edge-glow.active { opacity: 1; }
+
+/* Crisp thin rainbow-pulse ring hugging the screen edge */
+.arpv .edge-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 44px;
+  padding: 6px;
+  background: linear-gradient(135deg, #00d4ff, #a855f7, #3b7bff, #00d4ff, #a855f7);
+  background-size: 300% 300%;
+  filter: blur(3px) saturate(200%);
+  animation: arpv-glow-pulse-bg 3s ease-in-out infinite;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+          mask-composite: exclude;
+}
+
+/* Soft inner bleed that feathers into the UI */
+.arpv .edge-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 42px;
+  box-shadow:
+    inset 0 0 14px 0 rgba(0,212,255,0.35),
+    inset 0 0 40px 4px rgba(168,85,247,0.3);
+}
+
+/* ── Enter-code button (top-left), zoom pill, error toast, modal ───────── */
+
+.arpv .enter-code-btn {
+  position: absolute;
+  top: max(env(safe-area-inset-top, 12px), 16px);
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 999px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  z-index: 10001;
+}
+.arpv .enter-code-btn svg { opacity: 0.9; }
+.arpv .enter-code-btn:active { transform: scale(0.97); }
+
+.arpv .zoom-pill {
+  position: absolute;
+  top: max(env(safe-area-inset-top, 12px), 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: #fff;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+.arpv .sub-line.hint {
+  opacity: 0.78;
+  font-size: 12.5px;
+}
+
+.arpv .qr-error-toast {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom, 16px), 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  background: rgba(255, 80, 80, 0.92);
+  color: #fff;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-float);
+  max-width: calc(100% - 48px);
+  text-align: center;
+  z-index: 10001;
+}
+
+/* Modal */
+.arpv .code-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10002;
+  pointer-events: auto;
+}
+.arpv .code-modal {
+  width: 100%;
+  max-width: 360px;
+  background: rgba(28, 28, 32, 0.88);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 20px 22px 22px;
+  color: #fff;
+  box-shadow: var(--shadow-float);
+}
+.arpv .code-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.arpv .code-modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.arpv .code-modal-x {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.arpv .code-modal-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 10px 0 6px;
+}
+.arpv .code-modal-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.arpv .code-modal-input:focus {
+  border-color: rgba(125, 255, 180, 0.65);
+  background: rgba(255, 255, 255, 0.12);
+}
+.arpv .code-modal-input.code-modal-code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  font-weight: 700;
+}
+.arpv .code-modal-error {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 80, 80, 0.18);
+  color: #ffb3b3;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.arpv .code-modal-submit {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: none;
+  background: var(--ok);
+  color: #00120a;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.arpv .code-modal-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

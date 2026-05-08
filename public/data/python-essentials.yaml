@@ -1,0 +1,348 @@
+lesson:
+  id: "python-programming-essentials"
+  title: "Programming Essentials in Python"
+
+  total_points: 4
+  grounding_threshold: 0.75
+  lesson_type: "coding"
+
+  nodes:
+    - id: "hello-world"
+      title: "Hello World"
+      order: 1
+      granules:
+        - id: "hello-world"
+          order: 1
+          points: 1
+          concepts:
+            - id: "print-hello"
+              detail: "print() displays text to the screen — text goes inside quotation marks"
+          teach: >
+            To display something in Python, use print().
+            Press the Run button below to see it in action.
+          verify_question: >
+            Now write your own print statement that prints any message you like.
+          verify_accept:
+            - "Uses print() with text in quotation marks"
+          teaching_components:
+            - type: "code-exercise"
+              description: "Press Run to execute this code and see the output in the terminal below."
+              props:
+                language: "python"
+                code: "print(\"Hello world!\")"
+                starterCode: "print(\"Hello world!\")"
+                outputLines:
+                  - type: "input"
+                    text: "python main.py"
+                  - type: "output"
+                    text: "Hello world!"
+          deck_variants:
+            # Card 1 — intro
+            - type: code-exercise
+              concepts: [print-hello]
+              question: "Write code that prints: Hello world!"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "Hello world!"
+            # Card 2 — practice
+            - type: code-exercise
+              concepts: [print-hello]
+              question: "Write code that prints: Welcome to Python"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "Welcome to Python"
+            # Card 3 — your own
+            - type: code-exercise
+              concepts: [print-hello]
+              question: "Write code that prints your name"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines: []
+            # Card 4 — two prints
+            - type: code-exercise
+              concepts: [print-hello]
+              question: "Write TWO print statements: one that says Hello and one that says Goodbye"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "Hello"
+                  - type: "output"
+                    text: "Goodbye"
+
+    - id: "strings-need-quotes"
+      title: "Strings Need Quotes"
+      order: 2
+      granules:
+        - id: "strings-need-quotes"
+          order: 1
+          points: 1
+          concepts:
+            - id: "quotes-required"
+              detail: "Text must be wrapped in quotation marks or Python throws a SyntaxError"
+          teach: >
+            Text in Python is called a string. Strings must be wrapped in quotation marks.
+            If you forget them, Python doesn't know it's text and throws an error.
+            Run the code below to see what happens when the quotes are missing.
+          verify_question: >
+            Fix this broken code so it prints the message correctly: print(Good morning)
+          verify_accept:
+            - "Adds quotation marks around Good morning"
+            - "print(\"Good morning\") or print('Good morning')"
+          teaching_components:
+            - type: "code-exercise"
+              description: "Run this to see the error Python gives when quotes are missing."
+              props:
+                language: "python"
+                code: "print(Hello world)"
+                starterCode: "print(Hello world)"
+                outputLines:
+                  - type: "input"
+                    text: "python main.py"
+                  - type: "error"
+                    text: "SyntaxError: invalid syntax"
+          deck_variants:
+            # Card 5 — spot the error
+            - type: code-exercise
+              concepts: [quotes-required]
+              question: "This code crashes. Fix it so it prints correctly."
+              props:
+                language: "python"
+                code: "print(Goodbye)"
+                starterCode: "print(Goodbye)"
+                outputLines:
+                  - type: "output"
+                    text: "Goodbye"
+            # Card 6 — another fix
+            - type: code-exercise
+              concepts: [quotes-required]
+              question: "Fix this broken code."
+              props:
+                language: "python"
+                code: "print(Nice to meet you)"
+                starterCode: "print(Nice to meet you)"
+                outputLines:
+                  - type: "output"
+                    text: "Nice to meet you"
+            # Card 7 — missing closing quote
+            - type: code-exercise
+              concepts: [quotes-required]
+              question: "This code is missing a closing quote. Fix it."
+              props:
+                language: "python"
+                code: "print(\"Hello world)"
+                starterCode: "print(\"Hello world)"
+                outputLines:
+                  - type: "output"
+                    text: "Hello world"
+            # Card 8 — write from scratch with quotes
+            - type: code-exercise
+              concepts: [quotes-required]
+              question: "Write code that prints: I love coding"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "I love coding"
+
+    - id: "printing-numbers"
+      title: "Printing Numbers"
+      order: 3
+      granules:
+        - id: "print-numbers"
+          order: 1
+          points: 1
+          concepts:
+            - id: "print-nums"
+              detail: "Numbers go directly inside print() without quotation marks"
+          teach: >
+            Numbers don't need quotation marks.
+            print(7) outputs the number 7.
+            Run the example below.
+          verify_question: >
+            Print the number 42 using print(). Do not use quotation marks.
+          verify_accept:
+            - "Uses print(42) without quotation marks"
+          teaching_components:
+            - type: "code-exercise"
+              description: "Run this — a number without quotes."
+              props:
+                language: "python"
+                code: "print(7)"
+                starterCode: "print(7)"
+                outputLines:
+                  - type: "input"
+                    text: "python main.py"
+                  - type: "output"
+                    text: "7"
+          deck_variants:
+            # Card 9 — print a number
+            - type: code-exercise
+              concepts: [print-nums]
+              question: "Write code that prints the number 42"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "42"
+            # Card 10 — print a decimal
+            - type: code-exercise
+              concepts: [print-nums]
+              question: "Write code that prints 3.14"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "3.14"
+            # Card 11 — print a large number
+            - type: code-exercise
+              concepts: [print-nums]
+              question: "Write code that prints 1000000"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "1000000"
+            # Card 12 — print negative
+            - type: code-exercise
+              concepts: [print-nums]
+              question: "Write code that prints -5"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "-5"
+
+    - id: "arithmetic-and-bodmas"
+      title: "Arithmetic and BODMAS"
+      order: 4
+      granules:
+        - id: "arithmetic-and-bodmas"
+          order: 1
+          points: 1
+          concepts:
+            - id: "print-arithmetic"
+              detail: "Python evaluates arithmetic inside print() following BODMAS — multiplication before addition"
+          teach: >
+            You can do maths inside print().
+            print(5 + 3) outputs 8.
+            But watch out — Python follows BODMAS.
+            Multiplication happens before addition.
+            So print(5 + 4 * 3) outputs 17, not 27.
+            Run it below to see.
+          verify_question: >
+            What does print(10 + 2 * 5) output? Type just the number.
+          verify_accept:
+            - "20"
+          teaching_components:
+            - type: "code-exercise"
+              description: "BODMAS in action — multiplication happens first. Is the answer 27 or 17?"
+              props:
+                language: "python"
+                code: "print(5 + 4 * 3)"
+                starterCode: "print(5 + 4 * 3)"
+                outputLines:
+                  - type: "input"
+                    text: "python main.py"
+                  - type: "output"
+                    text: "17"
+          deck_variants:
+            # Card 13 — simple addition
+            - type: code-exercise
+              concepts: [print-arithmetic]
+              question: "Write code that prints the result of 10 + 5"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "15"
+            # Card 14 — BODMAS predict
+            - type: code-exercise
+              concepts: [print-arithmetic]
+              question: "What does this output? Think carefully about BODMAS."
+              props:
+                language: "python"
+                code: "print(3 + 4 * 2)"
+                starterCode: "print(3 + 4 * 2)"
+                outputLines:
+                  - type: "output"
+                    text: "11"
+            # Card 15 — another BODMAS
+            - type: code-exercise
+              concepts: [print-arithmetic]
+              question: "What does this output?"
+              props:
+                language: "python"
+                code: "print(20 - 3 * 4)"
+                starterCode: "print(20 - 3 * 4)"
+                outputLines:
+                  - type: "output"
+                    text: "8"
+            # Card 16 — division
+            - type: code-exercise
+              concepts: [print-arithmetic]
+              question: "Write code that prints 100 divided by 4"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "25.0"
+            # Card 17 — mixed
+            - type: code-exercise
+              concepts: [print-arithmetic]
+              question: "Write code that prints the result of (10 + 5) * 2. Use brackets!"
+              props:
+                language: "python"
+                starterCode: ""
+                outputLines:
+                  - type: "output"
+                    text: "30"
+            # Card 18 — challenge
+            - type: code-exercise
+              concepts: [print-arithmetic]
+              question: "What does print(2 + 3 * 4 - 1) output?"
+              props:
+                language: "python"
+                code: "print(2 + 3 * 4 - 1)"
+                starterCode: "print(2 + 3 * 4 - 1)"
+                outputLines:
+                  - type: "output"
+                    text: "13"
+
+  glossary:
+    - term: "print"
+      aliases: ["print()"]
+      definition: >
+        A built-in Python function that displays output to the screen.
+
+    - term: "string"
+      aliases: ["strings"]
+      definition: >
+        Text in Python. Must be wrapped in quotation marks, like "Hello".
+
+    - term: "SyntaxError"
+      aliases: ["syntax error"]
+      definition: >
+        An error Python throws when the structure of your code is wrong,
+        like missing quotation marks.
+
+    - term: "BODMAS"
+      aliases: ["order of operations"]
+      definition: >
+        The order Python evaluates arithmetic: Brackets, Orders, Division,
+        Multiplication, Addition, Subtraction. Multiplication happens before addition.

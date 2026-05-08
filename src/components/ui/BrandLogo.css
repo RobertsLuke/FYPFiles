@@ -1,0 +1,66 @@
+/* All three lockups share Extra-bold geometry (thick border, snug box). */
+
+.kw-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-style: solid;
+  border-color: currentColor;
+  color: var(--fg-primary);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* A — single K, square */
+.kw-brand-k {
+  height: 38px;
+  aspect-ratio: 1 / 1;
+  border-width: 4px;
+  border-radius: 11px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+/* C — KA / SM stacked, square */
+.kw-brand-ka-sm {
+  height: 38px;
+  aspect-ratio: 1 / 1;
+  border-width: 4px;
+  border-radius: 11px;
+  font-size: 13px;
+  letter-spacing: -0.015em;
+  flex-direction: column;
+  line-height: 0.92;
+}
+.kw-brand-ka-sm > span { display: block; }
+
+/* B — KASM wordmark, rectangle */
+.kw-brand-kasm {
+  height: 38px;
+  padding: 0 12px;
+  border-width: 4px;
+  border-radius: 11px;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+}
+
+/* Responsive swap — only one lockup visible per breakpoint */
+.kw-brand-responsive {
+  display: inline-flex;
+  align-items: center;
+}
+
+.kw-brand-responsive .kw-brand-k     { display: none; }
+.kw-brand-responsive .kw-brand-ka-sm { display: none; }
+.kw-brand-responsive .kw-brand-kasm  { display: inline-flex; }
+
+@media (max-width: 1199px) {
+  .kw-brand-responsive .kw-brand-kasm  { display: none; }
+  .kw-brand-responsive .kw-brand-ka-sm { display: inline-flex; }
+}
+
+@media (max-width: 879px) {
+  .kw-brand-responsive .kw-brand-ka-sm { display: none; }
+  .kw-brand-responsive .kw-brand-k     { display: inline-flex; }
+}

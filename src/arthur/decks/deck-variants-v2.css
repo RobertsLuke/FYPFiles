@@ -1,0 +1,324 @@
+/* Deck variants v2 — per-component polish inside deck cards.
+   Scoped to the deck-theme-v2 wrapper so we don't affect chat. */
+
+/* Card content shell tweaks */
+.deck-theme-v2 .deck-card .card-face-front,
+.deck-theme-v2 .deck-card .card-face-back {
+  padding: 24px 22px 20px;
+}
+.deck-theme-v2 .deck-card .card-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--fg-primary);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.deck-theme-v2 .deck-card .card-face-front .card-text,
+.deck-theme-v2 .deck-card .card-front > p.card-text {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.deck-theme-v2 .deck-card .card-flip-hint {
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* Inner component container */
+.deck-theme-v2 .deck-card .card-component {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* ── Quiz · v1 D (MC with lettered options + Submit) ── */
+.deck-theme-v2 .deck-card .teaching-quiz h3,
+.deck-theme-v2 .deck-card .teaching-quiz .question {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--fg-primary);
+}
+.deck-theme-v2 .deck-card .teaching-quiz .options,
+.deck-theme-v2 .deck-card .teaching-quiz .quiz-options {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.deck-theme-v2 .deck-card .teaching-quiz .option,
+.deck-theme-v2 .deck-card .teaching-quiz button.option {
+  padding: 14px 16px;
+  background: var(--bg-raised);
+  border-radius: 14px;
+  font-size: 14px; font-weight: 500;
+  border: 1px solid var(--divider);
+  color: var(--fg-primary);
+  box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  counter-increment: opt;
+}
+.deck-theme-v2 .deck-card .teaching-quiz .option::before,
+.deck-theme-v2 .deck-card .teaching-quiz button.option::before {
+  content: counter(opt, upper-alpha);
+  width: 24px; height: 24px; border-radius: 7px;
+  background: var(--bg-inset); color: var(--fg-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11.5px; font-weight: 700;
+  flex-shrink: 0;
+}
+.deck-theme-v2 .deck-card .teaching-quiz .options,
+.deck-theme-v2 .deck-card .teaching-quiz .quiz-options { counter-reset: opt; }
+
+.deck-theme-v2 .deck-card .teaching-quiz .option.correct,
+.deck-theme-v2 .deck-card .teaching-quiz .option.is-correct {
+  border-color: var(--r5);
+  background: color-mix(in srgb, var(--r5) 10%, var(--bg-raised));
+}
+.deck-theme-v2 .deck-card .teaching-quiz .option.correct::before {
+  background: var(--r5); color: #003318;
+}
+.deck-theme-v2 .deck-card .teaching-quiz .option.wrong,
+.deck-theme-v2 .deck-card .teaching-quiz .option.is-wrong {
+  border-color: var(--r1);
+  background: color-mix(in srgb, var(--r1) 10%, var(--bg-raised));
+}
+.deck-theme-v2 .deck-card .teaching-quiz .option.wrong::before {
+  background: var(--r1); color: #330000;
+}
+
+.deck-theme-v2 .deck-card .teaching-quiz .submit,
+.deck-theme-v2 .deck-card .teaching-quiz button.submit,
+.deck-theme-v2 .deck-card .teaching-quiz button[type="submit"] {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px rgba(0,115,255,0.3);
+  cursor: pointer;
+}
+.deck-theme-v2 .deck-card .teaching-quiz .submit:disabled {
+  background: var(--bg-inset); color: var(--fg-muted);
+  box-shadow: none; cursor: not-allowed;
+}
+
+/* Feedback row */
+.deck-theme-v2 .deck-card .teaching-quiz .feedback {
+  font-size: 12.5px; padding: 10px 12px;
+  border-radius: 10px; background: var(--bg-inset);
+  color: var(--fg-secondary); line-height: 1.45;
+}
+
+/* ── Fill-in-the-blank ── */
+.deck-theme-v2 .deck-card .teaching-fillblank .sentence,
+.deck-theme-v2 .deck-card .teaching-fill-blank .sentence {
+  font-size: 1.15rem;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--fg-primary);
+}
+.deck-theme-v2 .deck-card .teaching-fillblank input,
+.deck-theme-v2 .deck-card .teaching-fill-blank input {
+  display: inline-block;
+  min-width: 90px;
+  padding: 2px 8px;
+  border: none;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+.deck-theme-v2 .deck-card .teaching-fillblank button,
+.deck-theme-v2 .deck-card .teaching-fill-blank button {
+  align-self: stretch;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--accent); color: #fff;
+  border: none; font-family: inherit;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+/* ── Flashcard (two-sided) — style inherits from base, but compact Q/A ── */
+.deck-theme-v2 .deck-card.two-sided .card-face-front .card-text,
+.deck-theme-v2 .deck-card.two-sided .card-face-back .card-text {
+  font-size: 1.3rem;
+}
+.deck-theme-v2 .deck-card .card-back-content { color: var(--fg-primary); }
+
+/* ── Cover card — editorial centered ── */
+.deck-theme-v2 .deck-card .teaching-cover {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 260px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* ── Key fact ── */
+.deck-theme-v2 .deck-card .teaching-keyfact,
+.deck-theme-v2 .deck-card .teaching-key-fact-reveal,
+.deck-theme-v2 .deck-card .teaching-key-fact {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-raised));
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+/* ── Callouts (inside cards too) ── */
+.deck-theme-v2 .deck-card .teaching-callout {
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.deck-theme-v2 .deck-card .teaching-callout.info    { border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg-raised)); }
+.deck-theme-v2 .deck-card .teaching-callout.tip     { border-left: 3px solid var(--ok);     background: color-mix(in srgb, var(--ok) 10%, var(--bg-raised)); }
+.deck-theme-v2 .deck-card .teaching-callout.warn,
+.deck-theme-v2 .deck-card .teaching-callout.warning { border-left: 3px solid var(--warn);   background: color-mix(in srgb, var(--warn) 12%, var(--bg-raised)); }
+
+/* ── Reveal ── */
+.deck-theme-v2 .deck-card .teaching-reveal {
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.deck-theme-v2 .deck-card .teaching-reveal button {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-inset);
+  border: none; width: 100%;
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  color: var(--fg-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ── Steps ── */
+.deck-theme-v2 .deck-card .teaching-steps ol {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.deck-theme-v2 .deck-card .teaching-steps li {
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.deck-theme-v2 .deck-card .teaching-steps li::marker { content: ""; }
+
+/* ── Code block ── */
+.deck-theme-v2 .deck-card .teaching-code,
+.deck-theme-v2 .deck-card .teaching-code pre,
+.deck-theme-v2 .deck-card .teaching-code code {
+  background: var(--code-bg) !important;
+  color: var(--code-fg);
+  border-radius: 10px;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Timeline ── */
+.deck-theme-v2 .deck-card .teaching-timeline {
+  position: relative; padding-left: 18px;
+}
+.deck-theme-v2 .deck-card .teaching-timeline::before {
+  content: ""; position: absolute;
+  left: 5px; top: 6px; bottom: 6px;
+  width: 1px; background: var(--divider);
+}
+.deck-theme-v2 .deck-card .teaching-timeline .event {
+  position: relative; margin-bottom: 10px;
+}
+.deck-theme-v2 .deck-card .teaching-timeline .event::before {
+  content: ""; position: absolute;
+  left: -17px; top: 3px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg-raised);
+}
+
+/* ── Comparison table ── */
+.deck-theme-v2 .deck-card .teaching-comparison table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  font-size: 12.5px;
+}
+.deck-theme-v2 .deck-card .teaching-comparison th,
+.deck-theme-v2 .deck-card .teaching-comparison td {
+  padding: 8px 10px; text-align: left;
+}
+.deck-theme-v2 .deck-card .teaching-comparison thead th {
+  background: var(--bg-inset); color: var(--fg-muted);
+  font-weight: 700; letter-spacing: 0.04em; font-size: 10.5px;
+  text-transform: uppercase;
+}
+.deck-theme-v2 .deck-card .teaching-comparison tbody td {
+  border-top: 1px solid var(--divider);
+}
+
+/* ── Glossary ── */
+.deck-theme-v2 .deck-card .teaching-glossary dl {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 12px;
+  font-size: 12.5px;
+}
+.deck-theme-v2 .deck-card .teaching-glossary dt {
+  font-weight: 700; color: var(--fg-primary);
+}
+.deck-theme-v2 .deck-card .teaching-glossary dd {
+  color: var(--fg-secondary); line-height: 1.45; margin: 0 0 6px 0;
+}
+
+/* ── Image / Video ── */
+.deck-theme-v2 .deck-card .teaching-image img,
+.deck-theme-v2 .deck-card .teaching-video video,
+.deck-theme-v2 .deck-card .teaching-image figure,
+.deck-theme-v2 .deck-card .teaching-video figure {
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 100%;
+}
+.deck-theme-v2 .deck-card .teaching-image figcaption,
+.deck-theme-v2 .deck-card .teaching-video figcaption {
+  font-size: 11px; color: var(--fg-muted);
+  margin-top: 6px; text-align: center; font-style: italic;
+}
+
+/* ── Poll ── */
+.deck-theme-v2 .deck-card .teaching-poll .option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--bg-inset); border: none;
+  margin-bottom: 6px; font-size: 13px;
+  color: var(--fg-primary);
+  text-align: left; cursor: pointer;
+  font-family: inherit;
+}
+
+/* ── Terminal ── */
+.deck-theme-v2 .deck-card .teaching-terminal {
+  background: #0a0d12;
+  color: #e3e6ea;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.deck-theme-v2 .deck-card .teaching-terminal pre {
+  padding: 10px 12px; margin: 0;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 12px; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word;
+}

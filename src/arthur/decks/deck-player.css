@@ -1,0 +1,371 @@
+/* Deck Player — Playable Deck Session */
+
+/* Standalone screens (loading / summary / session-ended) keep this class. */
+.deck-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.deck-loading {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-top: 200px;
+}
+
+.summary-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* --- Working area (inside LessonLayout's chat column) --- */
+.deck-working-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 24px;
+  padding-bottom: 32px;
+  width: 100%;
+}
+
+/* --- Card area --- */
+.deck-card-area {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   STACKED DECK
+   - All remaining cards rendered in the stack
+   - Cascade Rise on initial load
+   - Cards just sit in position after intro
+   - Swipe away on dismiss, next card already underneath
+   ========================================================================== */
+
+.deck-stack-container {
+  position: relative;
+  width: 340px;
+  height: 460px;
+  perspective: 1000px;
+}
+
+/* --- Every card in the stack --- */
+.deck-stack-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 460px;
+}
+
+/* --- Landscape mode for code exercise decks --- */
+.deck-landscape .deck-stack-container {
+  width: 680px !important;
+  height: 420px !important;
+}
+.deck-landscape .deck-stack-card {
+  width: 680px !important;
+  height: 420px !important;
+}
+.deck-landscape .deck-card {
+  width: 680px !important;
+  height: 420px !important;
+}
+.deck-landscape .deck-card-inner {
+  width: 680px !important;
+  height: 420px !important;
+}
+.deck-landscape .deck-card-face {
+  width: 680px !important;
+  height: 420px !important;
+}
+@media (max-width: 740px) {
+  .deck-landscape .deck-stack-container,
+  .deck-landscape .deck-stack-card,
+  .deck-landscape .deck-card,
+  .deck-landscape .deck-card-inner,
+  .deck-landscape .deck-card-face {
+    width: calc(100vw - 60px) !important;
+    height: 400px !important;
+  }
+}
+
+/* Wrapper: disables interaction on background cards */
+.deck-stack-card-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+.deck-stack-card-wrap.non-interactive {
+  pointer-events: none;
+}
+
+/* --- Intro: Cascade Rise animation (plays once on load) --- */
+.deck-stack-card.intro {
+  opacity: 0;
+  animation: deckIntroRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay) forwards;
+}
+
+@keyframes deckIntroRise {
+  0% {
+    opacity: 0;
+    transform:
+      translateY(200px)
+      translateX(calc(var(--stack-depth) * 2px + var(--card-drift-x, 0px)))
+      rotateX(-55deg)
+      rotate(calc(var(--card-rotation, 0deg) + 5deg))
+      scale(0.85);
+  }
+  35% {
+    opacity: 1;
+  }
+  75% {
+    transform:
+      translateY(calc(var(--stack-depth) * var(--stack-spread, 4px) - 5px))
+      translateX(calc(var(--stack-depth) * 2px + var(--card-drift-x, 0px)))
+      rotateX(2deg)
+      rotate(var(--card-rotation, 0deg))
+      scale(calc(1 - var(--stack-depth) * 0.018 + 0.005));
+  }
+  100% {
+    opacity: 1;
+    transform:
+      translateY(calc(var(--stack-depth) * var(--stack-spread, 4px)))
+      translateX(calc(var(--stack-depth) * 2px + var(--card-drift-x, 0px)))
+      rotateX(0deg)
+      rotate(var(--card-rotation, 0deg))
+      scale(calc(1 - var(--stack-depth) * 0.018));
+  }
+}
+
+/* --- Settled: cards sit in their stack position with rotation --- */
+.deck-stack-card.settled {
+  transform:
+    translateY(calc(var(--stack-depth) * var(--stack-spread, 4px)))
+    translateX(calc(var(--stack-depth) * 2px + var(--card-drift-x, 0px)))
+    rotate(var(--card-rotation, 0deg))
+    scale(calc(1 - var(--stack-depth) * 0.018));
+  /* Only transition cards already in the stack — no fly-in for new entrants */
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* Background cards: slightly dimmed, no interaction */
+.deck-stack-card.bg-card {
+  pointer-events: none;
+}
+
+.deck-stack-card.bg-card.settled {
+  opacity: calc(1 - var(--stack-depth) * 0.1);
+}
+
+/* Top card: no rotation, full opacity, interactive */
+.deck-stack-card.top-card.settled {
+  opacity: 1;
+  transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+}
+
+/* --- Swipe Away Dismiss --- */
+.deck-stack-card.swiping-away {
+  animation: deckSwipeAway 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes deckSwipeAway {
+  0% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(500px) rotate(18deg);
+  }
+}
+
+/* --- Buttons (used by Begin / summary actions) --- */
+.deck-btn {
+  padding: 10px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.deck-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.deck-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.deck-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  padding: 10px 40px;
+}
+
+.deck-btn.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: 0 2px 12px rgba(108, 99, 255, 0.3);
+}
+
+.deck-btn.primary:disabled {
+  opacity: 0.4;
+}
+
+.synthesis-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 167, 38, 0.15);
+  color: #ffa726;
+}
+
+/* --- Summary screen --- */
+.deck-summary {
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  margin-top: 80px;
+}
+
+.summary-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+}
+
+.summary-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0 0 32px 0;
+}
+
+.summary-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Rating distribution */
+.summary-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.dist-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dist-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.dist-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dist-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.dist-1 { background: #ef5350; }
+.dist-2 { background: #ffa726; }
+.dist-3 { background: #ffee58; }
+.dist-4 { background: #66bb6a; }
+.dist-5 { background: #4caf50; }
+
+.dist-count {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  width: 20px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-btn.regenerate {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  padding: 12px 32px;
+  font-size: 0.95rem;
+}
+
+.deck-btn.regenerate:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 2px 12px rgba(108, 99, 255, 0.3);
+}
+
+/* --- Tweaks panel --- */
+.deck-tweaks {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  width: 240px;
+  z-index: 50;
+}
+
+.tweaks-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin: 0 0 12px 0;
+}

@@ -1,0 +1,98 @@
+/* Self-Rating Widget (Dark Theme) */
+
+.self-rating {
+  border-top: 1px solid var(--card-border);
+  padding-top: 12px;
+}
+
+.rating-prompt {
+  font-size: 0.75rem;
+  color: var(--card-text-secondary);
+  text-align: center;
+  margin: 0 0 8px 0;
+}
+
+.rating-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.rating-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--card-bg-elevated);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: 52px;
+}
+
+.rating-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.rating-number {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--card-text);
+}
+
+.rating-label {
+  font-size: 0.6rem;
+  color: var(--card-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Color coding */
+.rating-1:hover:not(:disabled),
+.rating-1.selected {
+  border-color: #ef5350;
+  background: rgba(239, 83, 80, 0.15);
+}
+.rating-1.selected .rating-number { color: #ef5350; }
+
+.rating-2:hover:not(:disabled),
+.rating-2.selected {
+  border-color: #ffa726;
+  background: rgba(255, 167, 38, 0.15);
+}
+.rating-2.selected .rating-number { color: #ffa726; }
+
+.rating-3:hover:not(:disabled),
+.rating-3.selected {
+  border-color: #ffee58;
+  background: rgba(255, 238, 88, 0.12);
+}
+.rating-3.selected .rating-number { color: #ffee58; }
+
+.rating-4:hover:not(:disabled),
+.rating-4.selected {
+  border-color: #66bb6a;
+  background: rgba(102, 187, 106, 0.15);
+}
+.rating-4.selected .rating-number { color: #66bb6a; }
+
+.rating-5:hover:not(:disabled),
+.rating-5.selected {
+  border-color: #4caf50;
+  background: rgba(76, 175, 80, 0.15);
+}
+.rating-5.selected .rating-number { color: #4caf50; }
+
+.rating-btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.rating-btn.selected {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}

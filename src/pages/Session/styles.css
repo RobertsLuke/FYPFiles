@@ -1,0 +1,377 @@
+/* Session page — live classroom control surface, ported from fyp/teacher-panel */
+
+.kw-session-root {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 26px 32px 40px;
+  color: var(--fg-primary);
+}
+.kw-session-root::-webkit-scrollbar { display: none; }
+
+.kw-session-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.kw-session-head-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.kw-session-head-sub {
+  color: var(--fg-secondary);
+  font-size: 14px;
+  margin-top: 6px;
+  max-width: 64ch;
+}
+.kw-session-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kw-session-conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.kw-session-conn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fg-muted);
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.kw-session-conn[data-connected="true"] .kw-session-conn-dot {
+  background: var(--ok);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 50%, transparent);
+  animation: kw-session-pulse 1.6s ease-out infinite;
+}
+.kw-session-conn[data-connected="true"] { color: var(--fg-secondary); }
+@keyframes kw-session-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 50%, transparent); }
+  100% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--ok) 0%, transparent); }
+}
+
+/* ── Setup card (lesson picker + active QR view) ────────────────────────── */
+
+.kw-session-setup-card {
+  max-width: 540px;
+  margin: 24px auto 0;
+  background: var(--bg-raised);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  padding: 28px 28px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.kw-session-h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+}
+.kw-session-desc {
+  color: var(--fg-secondary);
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+.kw-session-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 6px;
+}
+.kw-session-select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--divider);
+  color: var(--fg-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.kw-session-error {
+  background: color-mix(in srgb, var(--err) 14%, transparent);
+  color: var(--err);
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+}
+.kw-session-start {
+  width: 100%;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+}
+
+/* QR / active session view */
+.kw-session-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.kw-session-qr {
+  background: var(--bg-inset);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--divider);
+  margin: 8px 0 14px;
+}
+.kw-session-code {
+  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin-top: 4px;
+}
+.kw-session-url {
+  font-size: 11.5px;
+  color: var(--fg-muted);
+  word-break: break-all;
+  margin: 6px 0 16px;
+}
+.kw-session-url-small {
+  font-size: 10.5px;
+  color: var(--fg-muted);
+  word-break: break-all;
+  margin-top: 4px;
+}
+.kw-session-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: var(--bg-inset);
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+.kw-session-count-num {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--fg-primary);
+}
+.kw-session-count-label {
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+
+/* ── Control panel (in-session) ─────────────────────────────────────────── */
+
+.kw-session-control {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.kw-session-control-main {
+  background: var(--bg-raised);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.kw-session-control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.kw-session-unlock-status {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.kw-session-unlock-next {
+  width: 100%;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  margin-bottom: 16px;
+}
+.kw-session-unlock-next:disabled {
+  background: var(--bg-inset) !important;
+  color: var(--fg-muted) !important;
+  cursor: not-allowed;
+}
+
+.kw-session-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kw-session-card-row {
+  display: grid;
+  grid-template-columns: 28px auto 1fr 22px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bg-inset);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--fg-primary);
+  transition: background .18s ease, border-color .18s ease, opacity .18s ease;
+}
+.kw-session-card-row.is-locked:hover {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.kw-session-card-row.is-unlocked {
+  opacity: 0.55;
+  cursor: default;
+}
+.kw-session-card-row.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  opacity: 1;
+}
+.kw-session-card-idx {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+.kw-session-card-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.kw-session-card-q {
+  font-size: 12.5px;
+  color: var(--fg-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kw-session-card-row.is-current .kw-session-card-q { color: var(--fg-primary); font-weight: 600; }
+.kw-session-card-lock {
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Sidebar */
+.kw-session-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+}
+.kw-session-side-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--divider);
+}
+.kw-session-side-qr .kw-session-code {
+  font-size: 1.2rem;
+  margin-top: 8px;
+}
+
+.kw-session-side-students { flex: 1; }
+.kw-session-side-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.kw-session-side-title span {
+  color: var(--fg-secondary);
+  font-weight: 700;
+}
+.kw-session-no-students {
+  font-size: 12px;
+  color: var(--fg-muted);
+  margin: 0;
+  font-style: italic;
+}
+.kw-session-student-list { display: flex; flex-direction: column; gap: 10px; }
+.kw-session-student-row {
+  background: var(--bg-inset);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+}
+.kw-session-student-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.kw-session-student-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+.kw-session-student-progress {
+  font-size: 11px;
+  color: var(--fg-muted);
+}
+.kw-session-student-bar {
+  height: 4px;
+  background: var(--divider);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.kw-session-student-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width .25s ease;
+}
+
+.kw-session-end-btn {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--err) 14%, transparent);
+  color: var(--err);
+  border: 1px solid color-mix(in srgb, var(--err) 35%, transparent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease;
+}
+.kw-session-end-btn:hover { background: color-mix(in srgb, var(--err) 22%, transparent); }
+
+@media (max-width: 880px) {
+  .kw-session-control { grid-template-columns: 1fr; }
+  .kw-session-side { position: static; }
+}

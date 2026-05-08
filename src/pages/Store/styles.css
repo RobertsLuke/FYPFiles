@@ -1,0 +1,276 @@
+/* Store page — sidebar pattern (v2 baseline). All classes prefixed kw-store-. */
+
+.kw-store-root { color: var(--fg-primary); }
+
+.kw-store-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  padding: 26px 32px 40px;
+}
+
+.kw-store-side {
+  border-right: 0.5px solid var(--divider);
+  padding-right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kw-store-side-group-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 14px 0 6px 14px;
+}
+.kw-store-side-btn {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  color: var(--fg-secondary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kw-store-side-btn:hover {
+  background: var(--bg-inset);
+  color: var(--fg-primary);
+}
+.kw-store-side-btn.kw-store-is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.kw-store-side-count {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.kw-store-showcase {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.kw-store-showcase-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s var(--ease);
+}
+.kw-store-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 32px 40px;
+  gap: 30px;
+}
+.kw-store-slide-ios {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(125, 255, 180, 0.18), transparent 60%),
+    linear-gradient(135deg, #001f15 0%, #0a3a2a 50%, #002030 100%);
+}
+.kw-store-slide-arthur {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.25), transparent 60%),
+    linear-gradient(135deg, #0a0a2e 0%, #1a1040 50%, #2a0a4e 100%);
+}
+.kw-store-slide-live {
+  background:
+    radial-gradient(circle at 70% 50%, rgba(255, 140, 40, 0.25), transparent 60%),
+    linear-gradient(135deg, #2a0a00 0%, #4a1a00 50%, #6a2a00 100%);
+}
+.kw-store-slide-game {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 80, 180, 0.3), transparent 60%),
+    linear-gradient(135deg, #1a002a 0%, #3a004a 50%, #5a006a 100%);
+}
+.kw-store-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at bottom, rgba(0, 0, 0, 0.4), transparent 70%);
+  pointer-events: none;
+}
+.kw-store-slide > * { position: relative; z-index: 1; }
+.kw-store-slide-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.kw-store-slide-name {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-top: 14px;
+}
+.kw-store-slide-tagline {
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 12px;
+  max-width: 38ch;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.45;
+}
+.kw-store-slide-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+.kw-store-slide-visual {
+  aspect-ratio: 1 / 1;
+  max-height: 280px;
+  max-width: 280px;
+  margin-left: auto;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.kw-store-show-controls {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 5;
+}
+.kw-store-show-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s var(--ease);
+}
+.kw-store-show-dot.kw-store-is-on {
+  background: #fff;
+  width: 22px;
+  border-radius: 4px;
+}
+
+.kw-store-btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kw-store-btn-lg { padding: 12px 22px; font-size: 14px; }
+.kw-store-btn-white { background: rgba(255, 255, 255, 0.95); color: #000; }
+
+.kw-store-sec {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 22px 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.kw-store-sec-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.kw-store-course-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.kw-store-course-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, border-color 0.2s;
+}
+.kw-store-course-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.kw-store-cover {
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+.kw-store-cover-bio   { background: linear-gradient(135deg, #19c37d, #0073ff); }
+.kw-store-cover-cs    { background: linear-gradient(135deg, #ff6b35, #a855f7); }
+.kw-store-cover-phys  { background: linear-gradient(135deg, #a855f7, #4ea3ff); }
+.kw-store-cover-maths { background: linear-gradient(135deg, #0073ff, #00d4ff); }
+.kw-store-cover-chem  { background: linear-gradient(135deg, #ef4444, #a855f7); }
+
+.kw-store-ttl {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.kw-store-meta {
+  font-size: 11.5px;
+  color: var(--fg-muted);
+  margin-top: 4px;
+}
+.kw-store-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.kw-store-price { font-size: 13px; font-weight: 700; }
+.kw-store-price-free { color: var(--ok); }
+.kw-store-add {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kw-store-add.kw-store-is-added {
+  background: var(--bg-inset);
+  color: var(--ok);
+}

@@ -1,0 +1,459 @@
+/* Live Decks — Skeuomorphic Card Styles (Dark Theme) */
+
+.deck-card {
+  width: 340px;
+  height: 460px;
+  perspective: 1000px;
+  cursor: default;
+  transform: rotate(var(--idle-rotation, 0deg));
+  transition: transform 0.3s ease;
+}
+
+.deck-card.two-sided {
+  cursor: pointer;
+}
+
+.deck-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.deck-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 1px 3px var(--card-shadow-1),
+    0 4px 12px var(--card-shadow-2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Single-sided: face fills, content clips */
+.deck-card.single-sided .card-face {
+  overflow: hidden;
+}
+
+.card-face-front {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Card text */
+.card-text {
+  color: var(--card-text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.card-back-content {
+  flex: 1;
+}
+
+.card-back-content .card-text {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Component area within cards */
+.card-component {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;     /* centre any narrower component inside the card */
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;            /* let flex children shrink below intrinsic content */
+  gap: 12px;
+}
+
+/* ===============================================================
+   DECK-SCOPED COMPONENT ALIGNMENT
+   These rules only fire inside `.card-component` (which is unique
+   to deck cards via CardFront). They normalise the FINALS_v2
+   teaching components — which are sized for the lesson's 760px
+   chat column — so they sit cleanly inside the ~340px card frame.
+   Lesson and any other render context are NOT affected.
+   =============================================================== */
+
+/* Strip lesson-context max-widths so components fill the card width. */
+.card-component .tc-quiz,
+.card-component .tc-fb,
+.card-component .tc-callout-stack,
+.card-component .tc-glosslist,
+.card-component .tc-poll,
+.card-component .tc-reveal-wrap,
+.card-component .tc-compare-wrap,
+.card-component .tc-tbl-wrap,
+.card-component .tc-img-frame,
+.card-component .tc-img-row,
+.card-component .tc-img-compare,
+.card-component .tc-img-zoom,
+.card-component .tc-vid-frame,
+.card-component .tc-loop-frame,
+.card-component .tc-flash,
+.card-component .tc-steps-block,
+.card-component .tc-timeline,
+.card-component .tc-timeline-h,
+.card-component .tc-accord,
+.card-component .tc-progress,
+.card-component .tc-code-frame,
+.card-component .tc-paired,
+.card-component .tc-ch-variant,
+.card-component .tc-dm,
+.card-component .tc-dm-link,
+.card-component .tc-dm-pair,
+.card-component .tc-dm-sort,
+.card-component .tc-dm-block {
+  max-width: 100%;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Comparison: the inner flex wrapper centers the grid, so the visible
+   table no longer sits against the left edge of the card. */
+.card-component .tc-compare-wrap { justify-content: center; }
+
+/* Image row: keep the natural 3-up grid but never overflow the card. */
+.card-component .tc-img-row { gap: 8px; }
+
+/* Flashcard inside a deck card: cap width slightly so the deck's own
+   3D flip framing doesn't fight the embedded flashcard's perspective. */
+.card-component .tc-flash {
+  max-width: 100%;
+  height: auto;
+  min-height: 160px;
+}
+
+/* Question/title text inside cards reads better centred — matches the
+   card-text question above the component. */
+.card-component .tc-quiz-q,
+.card-component .tc-poll-q,
+.card-component .tc-reveal-q {
+  text-align: center;
+}
+
+/* Trim a touch of horizontal padding on dense components so option
+   rows / pills don't crowd the card edges. */
+.card-component .tc-quiz-list .tc-opt,
+.card-component .tc-quiz-multi .tc-opt {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.card-component .tc-fb-pool { padding: 12px 10px 10px; }
+
+/* Ensure the action buttons (Check / Submit) don't drift off-centre in
+   the narrow card frame. */
+.card-component .tc-fb-check,
+.card-component .tc-quiz-rank-check,
+.card-component .tc-quiz-multi-check {
+  align-self: center;
+}
+
+/* --- Dark theme overrides for teaching components inside cards --- */
+
+/* Interactive containers */
+.card-face .teaching-quiz,
+.card-face .teaching-fill-blank,
+.card-face .teaching-drag-match {
+  background: var(--card-bg-elevated);
+  border-color: var(--card-border);
+}
+
+/* Quiz options & match items */
+.card-face .quiz-option,
+.card-face .match-item {
+  background: var(--card-bg);
+  color: var(--card-text);
+  border-color: var(--card-border);
+}
+
+.card-face .quiz-option:hover:not(.correct):not(.incorrect):not(.selected) {
+  background: rgba(108, 99, 255, 0.08);
+  border-color: var(--accent);
+}
+
+.card-face .quiz-option.selected {
+  background: rgba(108, 99, 255, 0.12);
+  border-color: var(--accent);
+}
+
+/* Text colors inside cards */
+.card-face .quiz-question,
+.card-face .fill-sentence,
+.card-face .match-instructions {
+  color: var(--card-text);
+}
+
+.card-face .fill-sentence input {
+  color: var(--card-text);
+  background: transparent;
+}
+
+.card-face .fill-sentence input:focus {
+  background: rgba(108, 99, 255, 0.06);
+}
+
+/* Tables inside cards */
+.card-face .teaching-comparison,
+.card-face .teaching-table {
+  border-color: var(--card-border);
+}
+
+.card-face .teaching-comparison th,
+.card-face .teaching-table th {
+  background: var(--card-bg-elevated);
+  color: var(--accent);
+  border-color: var(--card-border);
+}
+
+.card-face .teaching-comparison td,
+.card-face .teaching-table td {
+  border-color: var(--card-border);
+  color: var(--card-text);
+}
+
+.card-face .teaching-comparison tbody tr:hover,
+.card-face .teaching-table tbody tr:hover {
+  background: rgba(108, 99, 255, 0.06);
+}
+
+.card-face .teaching-comparison .row-label {
+  color: var(--card-text-secondary);
+  background: var(--card-bg-elevated);
+}
+
+.card-face .comparison-title {
+  color: var(--card-text);
+  background: var(--card-bg-elevated);
+  border-color: var(--card-border);
+}
+
+.card-face .teaching-table caption {
+  color: var(--card-text);
+  background: var(--card-bg-elevated);
+  border-color: var(--card-border);
+}
+
+/* Key fact inside cards */
+.card-face .teaching-key-fact {
+  background: rgba(108, 99, 255, 0.08);
+  border-color: var(--accent);
+}
+
+.card-face .teaching-key-fact .key-fact-text {
+  color: var(--card-text);
+}
+
+.card-face .teaching-key-fact .key-fact-label {
+  color: var(--accent);
+}
+
+/* Timeline inside cards */
+.card-face .teaching-timeline .timeline-title {
+  color: var(--card-text);
+}
+
+.card-face .teaching-timeline .timeline-content p {
+  color: var(--card-text-secondary);
+}
+
+.card-face .teaching-timeline .timeline-marker {
+  border-color: var(--card-bg);
+}
+
+.card-face .teaching-timeline::before {
+  background: var(--accent);
+}
+
+/* Image inside cards */
+.card-face .teaching-image {
+  border-color: var(--card-border);
+}
+
+.card-face .teaching-image figcaption {
+  background: var(--card-bg-elevated);
+  color: var(--card-text-secondary);
+}
+
+/* Drag match specifics */
+.card-face .match-item.draggable:hover:not(.correct):not(.incorrect):not(.locked) {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(108, 99, 255, 0.2);
+  background: rgba(108, 99, 255, 0.06);
+}
+
+.card-face .match-item.selected {
+  background: rgba(108, 99, 255, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+}
+
+.card-face .match-item.locked {
+  background: rgba(108, 99, 255, 0.06);
+  border-color: var(--accent);
+}
+
+.card-face .match-locked-label {
+  color: var(--accent);
+}
+
+.card-face .match-item.drop-target {
+  border-color: var(--card-border);
+}
+
+.card-face .match-item.drop-target.accepting {
+  border-color: rgba(108, 99, 255, 0.35);
+  background: rgba(108, 99, 255, 0.03);
+}
+
+.card-face .match-item.drop-target.drag-hover {
+  background: rgba(108, 99, 255, 0.15);
+  border-color: var(--accent);
+  border-style: solid;
+  box-shadow: 0 0 12px rgba(108, 99, 255, 0.2);
+}
+
+.card-face .match-item.drop-target.taken {
+  border-color: var(--accent);
+  border-style: solid;
+  opacity: 0.5;
+}
+
+.card-face .match-item.correct {
+  border-color: #66bb6a;
+  background: rgba(102, 187, 106, 0.12);
+}
+
+.card-face .match-item.incorrect {
+  border-color: #ef5350;
+  background: rgba(239, 83, 80, 0.12);
+}
+
+.card-face .match-divider {
+  background: var(--card-border);
+}
+
+.card-face .match-instructions {
+  color: var(--card-text-secondary);
+}
+
+.card-face .match-feedback.correct {
+  color: #66bb6a;
+}
+
+.card-face .match-feedback.incorrect {
+  color: #ef5350;
+}
+
+/* Buttons inside cards — unified rounded style */
+.card-face .quiz-submit,
+.card-face .fill-submit,
+.card-face .match-check {
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+
+.card-face .quiz-submit:hover:not(:disabled),
+.card-face .fill-submit:hover:not(:disabled),
+.card-face .match-check:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: 0 2px 8px rgba(108, 99, 255, 0.25);
+}
+
+/* Feedback inside cards */
+.card-face .quiz-feedback.correct,
+.card-face .fill-feedback.correct,
+.card-face .match-feedback.correct {
+  color: #66bb6a;
+}
+
+.card-face .quiz-feedback.incorrect,
+.card-face .fill-feedback.incorrect,
+.card-face .match-feedback.incorrect {
+  color: #ef5350;
+}
+
+.card-face .quiz-feedback.correct {
+  background: rgba(102, 187, 106, 0.1);
+}
+
+.card-face .quiz-feedback.incorrect {
+  background: rgba(239, 83, 80, 0.1);
+}
+
+.card-face .quiz-explanation {
+  color: var(--card-text-secondary);
+}
+
+/* Flip hint */
+.card-flip-hint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--card-text-secondary);
+  opacity: 0.6;
+  margin-top: auto;
+  padding-top: 8px;
+  transition: opacity 0.2s;
+}
+
+.deck-card:hover .card-flip-hint {
+  opacity: 1;
+}
+
+/* Inline rating for single-sided cards */
+.card-inline-rating {
+  margin-top: 16px;
+  animation: ratingSlideIn 0.3s ease;
+}
+
+@keyframes ratingSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card hover lift */
+.deck-card:hover .card-face {
+  box-shadow:
+    0 2px 6px var(--card-shadow-1),
+    0 8px 24px var(--card-shadow-2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}

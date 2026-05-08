@@ -1,0 +1,156 @@
+/* KASM design tokens — ported from app-ui-mocks/app-ui-v2.html */
+
+:root {
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  /* Rating scale (shared across themes) */
+  --r1: #ef4444;
+  --r2: #f59e0b;
+  --r3: #eab308;
+  --r4: #84cc16;
+  --r5: #19c37d;
+}
+
+/* Light */
+:root,
+[data-theme="light"] {
+  --bg-page: #f4f5f8;
+  --bg-surface: rgba(255, 255, 255, 0.9);
+  --bg-raised: #ffffff;
+  --bg-inset: #eef0f4;
+
+  --fg-primary: #0d0e12;
+  --fg-secondary: #4a4d55;
+  --fg-muted: #8a8d94;
+
+  --accent: #0073ff;
+  --accent-soft: rgba(0, 115, 255, 0.12);
+
+  --ok: #19c37d;
+  --err: #ef4444;
+  --warn: #f59e0b;
+
+  --divider: rgba(0, 0, 0, 0.07);
+  --glass-tint: rgba(255, 255, 255, 0.6);
+  --glass-edge: rgba(255, 255, 255, 0.18);
+
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --nav-bg: rgba(255, 255, 255, 0.75);
+
+  --brand-border: rgba(13, 14, 18, 0.18);
+
+  --bubble-tutor: #ffffff;
+  --bubble-student: #0073ff;
+  --bubble-student-fg: #fff;
+  --code-bg: #0d1117;
+  --code-fg: #e2e4e9;
+
+  /* Legacy token aliases — existing chat/deck/dashboard CSS reads these.
+     Mapping them here keeps the old stylesheets working with the v2 palette
+     without touching their selectors. */
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-raised);
+  --bg-tertiary: var(--bg-inset);
+  --text-primary: var(--fg-primary);
+  --text-secondary: var(--fg-secondary);
+  --text-tertiary: var(--fg-muted);
+  --border: var(--divider);
+  --tutor-bg: var(--bubble-tutor);
+  --student-bg: rgba(0, 115, 255, 0.08);
+  --radius: 14px;
+  --card-bg: var(--bg-raised);
+  --card-bg-elevated: var(--bg-raised);
+  --card-text: var(--fg-primary);
+  --card-text-secondary: var(--fg-secondary);
+  --card-border: var(--divider);
+  --card-shadow-1: rgba(0, 0, 0, 0.08);
+  --card-shadow-2: rgba(0, 0, 0, 0.04);
+  --card-radius: 22px;
+  --success: var(--ok);
+  --error: var(--err);
+  --warning: var(--warn);
+  --info: var(--accent);
+  --accent-light: var(--accent);
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, #000);
+
+  color-scheme: light;
+}
+
+/* Dark */
+[data-theme="dark"] {
+  --bg-page: #08080c;
+  --bg-surface: rgba(22, 22, 28, 0.9);
+  --bg-raised: #1a1a22;
+  --bg-inset: #121218;
+
+  --fg-primary: #ffffff;
+  --fg-secondary: #c5c7d0;
+  --fg-muted: #7a7d88;
+
+  --accent: #4ea3ff;
+  --accent-soft: rgba(78, 163, 255, 0.15);
+
+  --ok: #7dffb4;
+  --err: #ff6b6b;
+  --warn: #ff9f43;
+
+  --divider: rgba(255, 255, 255, 0.08);
+  --glass-tint: rgba(255, 255, 255, 0.06);
+  --glass-edge: rgba(255, 255, 255, 0.18);
+
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --nav-bg: rgba(22, 22, 28, 0.7);
+
+  --brand-border: rgba(255, 255, 255, 0.2);
+
+  --bubble-tutor: #1e1e26;
+  --bubble-student: #4ea3ff;
+  --bubble-student-fg: #001f3a;
+  --code-bg: #0e0e14;
+  --code-fg: #e2e4e9;
+
+  /* Legacy aliases (dark) */
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-raised);
+  --bg-tertiary: var(--bg-inset);
+  --text-primary: var(--fg-primary);
+  --text-secondary: var(--fg-secondary);
+  --text-tertiary: var(--fg-muted);
+  --border: var(--divider);
+  --tutor-bg: var(--bubble-tutor);
+  --student-bg: rgba(78, 163, 255, 0.15);
+  --radius: 14px;
+  --card-bg: var(--bg-raised);
+  --card-bg-elevated: var(--bg-raised);
+  --card-text: var(--fg-primary);
+  --card-text-secondary: var(--fg-secondary);
+  --card-border: var(--divider);
+  --card-shadow-1: rgba(0, 0, 0, 0.4);
+  --card-shadow-2: rgba(0, 0, 0, 0.25);
+  --card-radius: 22px;
+  --success: var(--ok);
+  --error: var(--err);
+  --warning: var(--warn);
+  --info: var(--accent);
+  --accent-light: var(--accent);
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, #fff);
+
+  color-scheme: dark;
+}
+
+/* Base typography + app-wide resets */
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--fg-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s, color 0.3s;
+}

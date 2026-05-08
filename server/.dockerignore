@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-electron
+.env*
+*.md
+public
+electron
+src/pages
+src/components
+src/arthur
+src/contexts
+src/hooks
+src/lib
+src/styles
+src/dataconnect-generated

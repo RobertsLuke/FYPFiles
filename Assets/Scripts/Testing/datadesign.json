@@ -1,0 +1,38 @@
+{
+  "id": "question_123",
+  "questionText": "What is the capital of France?",
+  "correctAnswer": "Paris",
+  "incorrectAnswers": ["London", "Rome", "Berlin"],
+  "uiType": ["flashcard", "multipleChoice"],
+  "explanation": {
+    "text": "Paris is the capital of France and is known for its landmarks like the Eiffel Tower.",
+    "media": [
+      { "type": "image", "url": "https://example.com/eiffel.jpg" },
+      { "type": "video", "url": "https://example.com/paris_intro.mp4" }
+    ]
+  },
+  "media": {
+    "type": "image",
+    "url": "https://example.com/france_map.jpg"
+  },
+  "difficulty": 3,
+  "hierarchy": {
+    "educationLevel": "Secondary School",
+    "studyLevel": "Geography",
+    "topic": "European Capitals",
+    "subtopic": "Western Europe"
+  },
+  "tags": ["France", "Capitals", "Geography"],
+  "metadata": {
+    "createdBy": "user123",
+    "createdAt": "2024-11-20T15:45:00Z",
+    "lastUpdated": "2024-11-21T12:00:00Z",
+    "version": "1.0"
+  },
+  "analytics": {
+    "timesAnswered": 42,
+    "correctPercentage": 78.5,
+    "averageTimeToAnswer": 15.2
+  },
+  "relatedQuestions": ["question_124", "question_125"]
+}

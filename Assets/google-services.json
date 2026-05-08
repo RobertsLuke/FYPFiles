@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "73193336673",
+    "project_id": "youvsthechu",
+    "storage_bucket": "youvsthechu.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:73193336673:android:d29433a477ab67c54d1f20",
+        "android_client_info": {
+          "package_name": "com.KASM.YVTC"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5n3THHIrCHtx__PHXSvrXTCBaR7JPtJY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

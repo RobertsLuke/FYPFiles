@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d2659497a23ce46a90c61e91074016, type: 3}
+  m_Name: DinoThemeData
+  m_EditorClassIdentifier: 
+  themeName: Dino
+  themeDescription: Dino Chu's level theme data
+  mapImages:
+  - {fileID: 2535917682488300740, guid: 828110bc2195c43409ac3aeb5d759adb, type: 3}
+  - {fileID: -4850825485255242765, guid: e42f765cc8031a74985bdc97c9562681, type: 3}
+  - {fileID: 5559104293462778842, guid: 76bf844003c3a884aaf1decd7213b698, type: 3}
+  - {fileID: 401431752598511438, guid: e4609026432a31a4984289f7f4aec171, type: 3}
+  - {fileID: -8853716714339331684, guid: 4126f113c9b14714dabe042651f5897f, type: 3}
+  - {fileID: 202042629090517681, guid: 30dc8a5a3ae33df42a5081c762321b84, type: 3}
+  overlayImages:
+  - slotIndex: 0
+    sprite: {fileID: 0}
+  buttonPositions:
+  - {x: -207, y: -10114, z: 0}
+  - {x: -201, y: -9885, z: 0}
+  - {x: -130, y: -9657, z: 0}
+  - {x: -70, y: -9434, z: 0}
+  - {x: 33, y: -9222, z: 0}
+  - {x: 169, y: -9032, z: 0}
+  - {x: 305, y: -8831, z: 0}
+  - {x: 403, y: -8614, z: 0}
+  - {x: 479, y: -8397, z: 0}
+  - {x: 517, y: -8190, z: 0}
+  - {x: 463, y: -7994, z: 0}
+  - {x: 343, y: -7793, z: 0}
+  - {x: 180, y: -7624, z: 0}
+  - {x: 1, y: -7472, z: 0}
+  - {x: -157, y: -7287, z: 0}
+  - {x: -298, y: -7108, z: 0}
+  - {x: -336, y: -6918, z: 0}
+  - {x: -320, y: -6717, z: 0}
+  - {x: -315, y: -6521, z: 0}
+  - {x: -266, y: -6309, z: 0}
+  - {x: -217, y: -6092, z: 0}
+  - {x: -174, y: -5869, z: 0}
+  - {x: -103, y: -5662, z: 0}
+  - {x: -49, y: -5461, z: 0}
+  - {x: -71, y: -5244, z: 0}
+  - {x: -153, y: -5037, z: 0}
+  - {x: -191, y: -4820, z: 0}
+  - {x: -153, y: -4597, z: 0}
+  - {x: -104, y: -4374, z: 0}
+  - {x: -71, y: -4151, z: 0}
+  - {x: -153, y: -3912, z: 0}
+  - {x: -196, y: -3689, z: 0}
+  - {x: -223, y: -3455, z: 0}
+  - {x: -207, y: -3216, z: 0}
+  - {x: -120, y: -2993, z: 0}
+  - {x: 81, y: -2841, z: 0}
+  - {x: 282, y: -2700, z: 0}
+  - {x: 456, y: -2521, z: 0}
+  - {x: 527, y: -2320, z: 0}
+  - {x: 570, y: -2103, z: 0}
+  - {x: 537, y: -1886, z: 0}
+  - {x: 466, y: -1663, z: 0}
+  - {x: 287, y: -1467, z: 0}
+  - {x: 102, y: -1309, z: 0}
+  - {x: -83, y: -1146, z: 0}
+  - {x: -284, y: -999, z: 0}
+  - {x: -425, y: -825, z: 0}
+  - {x: -550, y: -580, z: 0}
+  - {x: -577, y: -281, z: 0}
+  - {x: -447, y: -42, z: 0}
+  - {x: -382, y: 214, z: 0}
+  - {x: -306, y: 426, z: 0}
+  - {x: -241, y: 638, z: 0}
+  - {x: -181, y: 855, z: 0}
+  - {x: -99, y: 1067, z: 0}
+  - {x: -39, y: 1290, z: 0}
+  - {x: -6, y: 1513, z: 0}
+  - {x: -28, y: 1725, z: 0}
+  - {x: 10, y: 1942, z: 0}
+  - {x: 75, y: 2138, z: 0}
+  - {x: 157, y: 2334, z: 0}
+  - {x: 255, y: 2546, z: 0}
+  - {x: 358, y: 2742, z: 0}
+  - {x: 456, y: 2954, z: 0}
+  - {x: 483, y: 3166, z: 0}
+  - {x: 358, y: 3378, z: 0}
+  - {x: 141, y: 3514, z: 0}
+  - {x: -82, y: 3655, z: 0}
+  - {x: -262, y: 3829, z: 0}
+  - {x: -262, y: 4041, z: 0}
+  - {x: -66, y: 4215, z: 0}
+  - {x: 141, y: 4335, z: 0}
+  - {x: 358, y: 4531, z: 0}
+  - {x: 418, y: 4748, z: 0}
+  - {x: 326, y: 4965, z: 0}
+  - {x: 136, y: 5112, z: 0}
+  - {x: -92, y: 5873, z: 0}
+  - {x: 66, y: 6052, z: 0}
+  - {x: 224, y: 6264, z: 0}
+  - {x: 327, y: 6481, z: 0}
+  - {x: 153, y: 6644, z: 0}
+  - {x: -92, y: 6753, z: 0}
+  - {x: -87, y: 7090, z: 0}
+  - {x: 147, y: 7237, z: 0}
+  - {x: 489, y: 7726, z: 0}
+  - {x: 424, y: 7938, z: 0}
+  - {x: 277, y: 8150, z: 0}
+  - {x: 125, y: 8346, z: 0}
+  - {x: -16, y: 8520, z: 0}
+  - {x: -212, y: 8699, z: 0}
+  - {x: -283, y: 8927, z: 0}
+  - {x: -316, y: 9150, z: 0}
+  - {x: -300, y: 9389, z: 0}
+  - {x: -229, y: 9574, z: 0}
+  themeAssetsPrefab: {fileID: 0}
+  particleSystemsPrefab: {fileID: 7677743746810207841, guid: c4d3cfe8c26bcd2438b92a6cc3870232, type: 3}
+  underlayPrefab: {fileID: 0}
+  chuPrefab: {fileID: 6351821703779441739, guid: b1c27072859f8484aacd3b8604426b20, type: 3}
+  pathingSystemPrefab: {fileID: 0}
+  pathingParent: {fileID: 0}
+  levelPathData: {fileID: 0}
+  gameSceneChuPrefab: {fileID: 1700285019335748242, guid: 42c2a021023042a46b16b62f8e2efd58, type: 3}
+  gameSceneBackgroundImage: {fileID: 21300000, guid: 55c45a6dd4b3d0842893d1f07a288acd, type: 3}

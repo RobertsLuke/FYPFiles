@@ -1,0 +1,135 @@
+{
+  "questions": {
+    "proc-1": {
+      "questionText": "What is a process?",
+      "options": [
+        "A program in execution",
+        "A stored program on disk",
+        "A file in memory",
+        "An application installer"
+      ],
+      "correctAnswer": "A program in execution",
+      "explanation": "A process represents a program in its active, running state with allocated resources.",
+      "difficulty": 1,
+      "uiDisplayMode": "multiple-choice-2x2",
+      "tags": ["operating-systems", "processes", "fundamentals"]
+    },
+    "proc-2": {
+      "questionText": "How does each program run on a PC?",
+      "options": [
+        "Each program runs in a separate process",
+        "All programs run in one process",
+        "Programs run directly on hardware",
+        "Programs run in the same memory space"
+      ],
+      "correctAnswer": "Each program runs in a separate process",
+      "explanation": "Modern operating systems isolate programs by running each in its own process for security and stability.",
+      "difficulty": 2,
+      "uiDisplayMode": "multiple-choice-2x2",
+      "tags": ["operating-systems", "processes", "program-execution"]
+    },
+    "proc-3": {
+      "questionText": "Where can you see running processes in Windows?",
+      "options": [
+        "In Task Manager",
+        "In File Explorer",
+        "In Control Panel",
+        "In System Settings"
+      ],
+      "correctAnswer": "In Task Manager",
+      "explanation": "Windows Task Manager shows all visible processes, their resource usage, and allows process management.",
+      "difficulty": 1,
+      "uiDisplayMode": "multiple-choice-2x2",
+      "tags": ["operating-systems", "windows", "task-manager", "processes"]
+    },
+    "proc-4": {
+      "questionText": "Are all processes visible in Task Manager?",
+      "options": [
+        "No, some processes run in the background",
+        "Yes, all processes are visible",
+        "Only system processes are visible",
+        "Only user processes are visible"
+      ],
+      "correctAnswer": "No, some processes run in the background",
+      "explanation": "Some system processes and services run in the background and may not be visible in Task Manager by default.",
+      "difficulty": 2,
+      "uiDisplayMode": "multiple-choice-2x2",
+      "tags": [
+        "operating-systems",
+        "windows",
+        "task-manager",
+        "background-processes"
+      ]
+    },
+    "reptile-1": {
+      "questionText": "What characteristic is common to all reptiles?",
+      "options": [
+        "They lay eggs with hard shells",
+        "They have scales or scutes",
+        "They are warm-blooded",
+        "They breathe through gills"
+      ],
+      "correctAnswer": "They have scales or scutes",
+      "explanation": "Reptiles are characterised by their scaly or scute-covered skin, which helps to retain moisture.",
+      "difficulty": 1,
+      "uiDisplayMode": "multiple-choice-2x2",
+      "tags": ["reptiles", "biology", "fundamentals"]
+    },
+    "reptile-2": {
+      "questionText": "Which of the following reptiles is venomous?",
+      "options": [
+        "Komodo dragon",
+        "Green sea turtle",
+        "Cobra",
+        "Iguana"
+      ],
+      "correctAnswer": "Cobra",
+      "explanation": "Cobras are venomous reptiles, while the other animals listed are not venomous.",
+      "difficulty": 2,
+      "uiDisplayMode": "multiple-choice-2x2",
+      "tags": ["reptiles", "venomous", "zoology"]
+    },
+    "reptile-3": {
+      "questionText": "Which reptile is known for its ability to change skin colour?",
+      "options": [
+        "Chameleon",
+        "Crocodile",
+        "Python",
+        "Gecko"
+      ],
+      "correctAnswer": "Chameleon",
+      "explanation": "Chameleons can change their skin colour for communication, camouflage, and temperature regulation.",
+      "difficulty": 1,
+      "uiDisplayMode": "multiple-choice-2x2",
+      "tags": ["reptiles", "adaptations", "chameleon"]
+    },
+    "reptile-4": {
+      "questionText": "What type of reptile has a carapace and plastron?",
+      "options": [
+        "Turtle",
+        "Snake",
+        "Lizard",
+        "Crocodile"
+      ],
+      "correctAnswer": "Turtle",
+      "explanation": "Turtles have a shell made up of a carapace (top part) and plastron (bottom part) for protection.",
+      "difficulty": 2,
+      "uiDisplayMode": "multiple-choice-2x2",
+      "tags": ["reptiles", "turtles", "biology"]
+    },
+    "reptile-5": {
+      "questionText": "What adaptation allows snakes to swallow prey larger than their head?",
+      "options": [
+        "Flexible jaw bones",
+        "Sharp teeth",
+        "Strong muscles",
+        "Large stomach"
+      ],
+      "correctAnswer": "Flexible jaw bones",
+      "explanation": "Snakes have highly flexible jawbones and ligaments that allow them to swallow large prey whole.",
+      "difficulty": 3,
+      "uiDisplayMode": "multiple-choice-2x2",
+      "tags": ["reptiles", "snakes", "adaptations"]
+    }
+  }
+}

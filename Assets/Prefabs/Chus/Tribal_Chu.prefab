@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3276504946083246973
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 166
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9091.691
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -20231.125
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8428359554181162544, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: da225826f8baffa458346150321df81d, type: 2}
+    - target: {fileID: -4701635294611017017, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e4355b08a367b764b86e83b52e2a476a, type: 2}
+    - target: {fileID: -1914064713526942259, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 05509b0fab458c548bb85db98f7d1b4d, type: 2}
+    - target: {fileID: -1498124131632061797, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4e15c41eba880a14b9b548d838a87287, type: 2}
+    - target: {fileID: -1365743273071234542, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e4355b08a367b764b86e83b52e2a476a, type: 2}
+    - target: {fileID: 919132149155446097, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_Name
+      value: Tribal_Chu
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1846560631525765938, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c45511cb0f0d7e34aa4152b93c347587, type: 2}
+    - target: {fileID: 4871990802098572292, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4e15c41eba880a14b9b548d838a87287, type: 2}
+    - target: {fileID: 5400783442426674324, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1097782df6cf3a04f890294d9736afd9, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3280078824798717795}
+  m_SourcePrefab: {fileID: 100100000, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+--- !u!1 &2429993481714208300 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3b3a03f01b948524497fe8c3a706fcc1, type: 3}
+  m_PrefabInstance: {fileID: 3276504946083246973}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &3280078824798717795
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2429993481714208300}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: abf4f8495e63824489fce477ae99b503, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

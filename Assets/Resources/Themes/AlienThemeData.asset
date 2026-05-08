@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d2659497a23ce46a90c61e91074016, type: 3}
+  m_Name: AlienThemeData
+  m_EditorClassIdentifier: 
+  themeName: Alien
+  themeDescription: Rainbows in outer space? Please and thank you
+  mapImages:
+  - {fileID: 21300000, guid: 73ea7a843fcfc9540b582de9aade9667, type: 3}
+  - {fileID: 21300000, guid: 7695fc0e77eb34842b2f14d6b8d6ffbb, type: 3}
+  - {fileID: 21300000, guid: d7112cf6ec36b274d8f3721c26943e1f, type: 3}
+  - {fileID: 21300000, guid: 2521a8fc106fe7b43ad307f4caded607, type: 3}
+  - {fileID: 21300000, guid: 9f64d88faf891f943841c425079d10ab, type: 3}
+  - {fileID: 21300000, guid: c643747d36f7a6246a8c950e4f6e8435, type: 3}
+  overlayImages:
+  - slotIndex: 0
+    sprite: {fileID: 21300000, guid: 03ec1a2e3c2e6b2439a4769968b60eb6, type: 3}
+  - slotIndex: 1
+    sprite: {fileID: 21300000, guid: d7e7af04aa5f5914a80df04366d7152a, type: 3}
+  - slotIndex: 2
+    sprite: {fileID: 21300000, guid: e53330294037411479f8b163605faefe, type: 3}
+  - slotIndex: 3
+    sprite: {fileID: 21300000, guid: 1eb5923c7a9ea854ab771942b471cb23, type: 3}
+  - slotIndex: 4
+    sprite: {fileID: 21300000, guid: 824bde0ed62792c41b6472064f4ce0c3, type: 3}
+  - slotIndex: 5
+    sprite: {fileID: 21300000, guid: b9cef3a4fa918a544924bba70643b98f, type: 3}
+  buttonPositions:
+  - {x: 103, y: -10114, z: 0}
+  - {x: 103, y: -9831, z: 0}
+  - {x: 66, y: -9542, z: 0}
+  - {x: 45, y: -9264, z: 0}
+  - {x: -23, y: -8933, z: 0}
+  - {x: -54, y: -8655, z: 0}
+  - {x: -64, y: -8366, z: 0}
+  - {x: -85, y: -8067, z: 0}
+  - {x: -111, y: -7773, z: 0}
+  - {x: -121, y: -7469, z: 0}
+  - {x: -116, y: -7154, z: 0}
+  - {x: -106, y: -6813, z: 0}
+  - {x: -85, y: -6519, z: 0}
+  - {x: -54, y: -6215, z: 0}
+  - {x: -7, y: -5874, z: 0}
+  - {x: 45, y: -5538, z: 0}
+  - {x: 92, y: -5218, z: 0}
+  - {x: 134, y: -4903, z: 0}
+  - {x: 176, y: -4583, z: 0}
+  - {x: 213, y: -4263, z: 0}
+  - {x: 192, y: -3943, z: 0}
+  - {x: 187, y: -3618, z: 0}
+  - {x: 161, y: -3319, z: 0}
+  - {x: 109, y: -2999, z: 0}
+  - {x: 57, y: -2689, z: 0}
+  - {x: -1, y: -2348, z: 0}
+  - {x: -69, y: -2017, z: 0}
+  - {x: -111, y: -1655, z: 0}
+  - {x: -148, y: -1309, z: 0}
+  - {x: -169, y: -947, z: 0}
+  - {x: -190, y: -616, z: 0}
+  - {x: -159, y: -285, z: 0}
+  - {x: -112, y: 61, z: 0}
+  - {x: -49, y: 407, z: 0}
+  - {x: 24, y: 743, z: 0}
+  - {x: 87, y: 1053, z: 0}
+  - {x: 150, y: 1357, z: 0}
+  - {x: 223, y: 1651, z: 0}
+  - {x: 275, y: 1945, z: 0}
+  - {x: 317, y: 2270, z: 0}
+  - {x: 327, y: 2611, z: 0}
+  - {x: 280, y: 2900, z: 0}
+  - {x: 217, y: 3210, z: 0}
+  - {x: 96, y: 3493, z: 0}
+  - {x: -25, y: 3782, z: 0}
+  - {x: -72, y: 4076, z: 0}
+  - {x: -103, y: 4375, z: 0}
+  - {x: -155, y: 4690, z: 0}
+  - {x: -197, y: 5010, z: 0}
+  - {x: -197, y: 5325, z: 0}
+  - {x: -213, y: 5645, z: 0}
+  - {x: -229, y: 5939, z: 0}
+  - {x: -239, y: 6270, z: 0}
+  - {x: -223, y: 6585, z: 0}
+  - {x: -197, y: 6900, z: 0}
+  - {x: -134, y: 7225, z: 0}
+  - {x: -55, y: 7519, z: 0}
+  - {x: 45, y: 7792, z: 0}
+  - {x: 129, y: 8091, z: 0}
+  - {x: 192, y: 8432, z: 0}
+  - {x: 150, y: 8784, z: 0}
+  - {x: 113, y: 9109, z: 0}
+  - {x: 97, y: 9419, z: 0}
+  themeAssetsPrefab: {fileID: 4582298509728605198, guid: e3af5049332d4c245b7b479d4eb939bd, type: 3}
+  particleSystemsPrefab: {fileID: 8190597659928876088, guid: d0eed0ffff6ec174697092dbfbc1ea21, type: 3}
+  underlayPrefab: {fileID: 0}
+  chuPrefab: {fileID: 8041558772796630191, guid: 398e5a71c1434974bb02508a40e6fb6d, type: 3}
+  pathingSystemPrefab: {fileID: 4333126962040917810, guid: 6db9794ed5eb12c4b949a2a12cdd704f, type: 3}
+  pathingParent: {fileID: 4333126962040917810, guid: 6db9794ed5eb12c4b949a2a12cdd704f, type: 3}
+  levelPathData: {fileID: 0}
+  gameSceneChuPrefab: {fileID: 9067578122130778157, guid: 665ad010d6e24b24aa92552cd6fad749, type: 3}
+  gameSceneBackgroundImage: {fileID: 21300000, guid: 678f45357a25f7a4695d63599c38e661, type: 3}

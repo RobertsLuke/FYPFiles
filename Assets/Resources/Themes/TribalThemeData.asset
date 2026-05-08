@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d2659497a23ce46a90c61e91074016, type: 3}
+  m_Name: TribalThemeData
+  m_EditorClassIdentifier: 
+  themeName: Tribal
+  themeDescription: Tribal Chu's jungle layer
+  mapImages:
+  - {fileID: 21300000, guid: 99d7717c536fd7f4e9a6e01aaed5002d, type: 3}
+  - {fileID: 21300000, guid: ae43d434a8be0ba488917c703179ddbc, type: 3}
+  - {fileID: 21300000, guid: c54634f2fc83bd54fa059c794014ba80, type: 3}
+  - {fileID: 21300000, guid: 6e72e22515a5f4242996b74c1351c585, type: 3}
+  - {fileID: 21300000, guid: d80d4f3bdeee04846a8d45bd64d721bb, type: 3}
+  - {fileID: 21300000, guid: a2a1d167158b8d9498836df107379887, type: 3}
+  overlayImages:
+  - slotIndex: 0
+    sprite: {fileID: 21300000, guid: a2c83821ac808774683931a2eca224bf, type: 3}
+  - slotIndex: 1
+    sprite: {fileID: 21300000, guid: 0365961b26ab75e44b431dbc5863141b, type: 3}
+  - slotIndex: 2
+    sprite: {fileID: 21300000, guid: 75b3defb24be2ef46a41203850580fc3, type: 3}
+  - slotIndex: 3
+    sprite: {fileID: 21300000, guid: 22215f79fac0e7b4ead4124c0c079d85, type: 3}
+  - slotIndex: 4
+    sprite: {fileID: 21300000, guid: 6e8cc56b8d1c6804ab0c431449ef10d3, type: 3}
+  - slotIndex: 5
+    sprite: {fileID: 21300000, guid: 6e2c2ddb2d3a7b94ea3e90e56b72a0bf, type: 3}
+  buttonPositions:
+  - {x: 18, y: -10114, z: 0}
+  - {x: 80, y: -9890, z: 0}
+  - {x: 113, y: -9671, z: 0}
+  - {x: 156, y: -9456, z: 0}
+  - {x: 208, y: -9241, z: 0}
+  - {x: 246, y: -9026, z: 0}
+  - {x: 275, y: -8816, z: 0}
+  - {x: 304, y: -8601, z: 0}
+  - {x: 299, y: -8386, z: 0}
+  - {x: 270, y: -8171, z: 0}
+  - {x: 222, y: -7952, z: 0}
+  - {x: 150, y: -7728, z: 0}
+  - {x: 98, y: -7513, z: 0}
+  - {x: 46, y: -7289, z: 0}
+  - {x: 27, y: -7070, z: 0}
+  - {x: -16, y: -6860, z: 0}
+  - {x: -40, y: -6631, z: 0}
+  - {x: -54, y: -6393, z: 0}
+  - {x: -54, y: -6169, z: 0}
+  - {x: 22, y: -5950, z: 0}
+  - {x: 98, y: -5726, z: 0}
+  - {x: 103, y: -5497, z: 0}
+  - {x: 194, y: -5273, z: 0}
+  - {x: 294, y: -5058, z: 0}
+  - {x: 370, y: -4863, z: 0}
+  - {x: 384, y: -4658, z: 0}
+  - {x: 327, y: -4458, z: 0}
+  - {x: 203, y: -4248, z: 0}
+  - {x: 89, y: -4057, z: 0}
+  - {x: -2, y: -3838, z: 0}
+  - {x: -45, y: -3600, z: 0}
+  - {x: -40, y: -3357, z: 0}
+  - {x: 3, y: -3138, z: 0}
+  - {x: 55, y: -2914, z: 0}
+  - {x: 79, y: -2704, z: 0}
+  - {x: 89, y: -2480, z: 0}
+  - {x: 113, y: -2261, z: 0}
+  - {x: 118, y: -2042, z: 0}
+  - {x: 85, y: -1832, z: 0}
+  - {x: -58, y: -1622, z: 0}
+  - {x: -158, y: -1407, z: 0}
+  - {x: -67, y: -1188, z: 0}
+  - {x: 24, y: -969, z: 0}
+  - {x: 67, y: -754, z: 0}
+  - {x: -24, y: -520, z: 0}
+  - {x: -167, y: -301, z: 0}
+  - {x: -277, y: -77, z: 0}
+  - {x: -334, y: 142, z: 0}
+  - {x: -367, y: 357, z: 0}
+  - {x: -410, y: 567, z: 0}
+  - {x: -372, y: 805, z: 0}
+  - {x: -196, y: 972, z: 0}
+  - {x: 14, y: 1139, z: 0}
+  - {x: 186, y: 1315, z: 0}
+  - {x: 329, y: 1501, z: 0}
+  - {x: 396, y: 1696, z: 0}
+  - {x: 463, y: 1906, z: 0}
+  - {x: 458, y: 2783, z: 0}
+  - {x: 382, y: 2998, z: 0}
+  - {x: 310, y: 3232, z: 0}
+  - {x: 219, y: 3442, z: 0}
+  - {x: 128, y: 3666, z: 0}
+  - {x: 47, y: 3890, z: 0}
+  - {x: -29, y: 4085, z: 0}
+  - {x: -115, y: 4295, z: 0}
+  - {x: -134, y: 4505, z: 0}
+  - {x: 19, y: 4691, z: 0}
+  - {x: 162, y: 4896, z: 0}
+  - {x: 76, y: 5120, z: 0}
+  - {x: -105, y: 5330, z: 0}
+  - {x: -219, y: 5545, z: 0}
+  - {x: -176, y: 5774, z: 0}
+  - {x: -47, y: 5979, z: 0}
+  - {x: 101, y: 6198, z: 0}
+  - {x: 249, y: 6408, z: 0}
+  - {x: 349, y: 6618, z: 0}
+  - {x: 368, y: 6837, z: 0}
+  - {x: 292, y: 7061, z: 0}
+  - {x: 211, y: 7266, z: 0}
+  - {x: 192, y: 7481, z: 0}
+  - {x: 221, y: 7696, z: 0}
+  - {x: 202, y: 7925, z: 0}
+  - {x: 45, y: 8135, z: 0}
+  - {x: -179, y: 8326, z: 0}
+  - {x: -351, y: 8526, z: 0}
+  - {x: -432, y: 8731, z: 0}
+  - {x: -375, y: 8974, z: 0}
+  - {x: -246, y: 9169, z: 0}
+  themeAssetsPrefab: {fileID: 0}
+  particleSystemsPrefab: {fileID: 0}
+  underlayPrefab: {fileID: 2338218676835585187, guid: ef674aa620c6fb74c834d86f112ae49e, type: 3}
+  chuPrefab: {fileID: 2429993481714208300, guid: 0695dcbd391a2be42b2f7a9eff942418, type: 3}
+  pathingSystemPrefab: {fileID: 0}
+  pathingParent: {fileID: 0}
+  levelPathData: {fileID: 0}
+  gameSceneChuPrefab: {fileID: 1746234133794907108, guid: a6d0319e6e77de740b61a99b10a5cc02, type: 3}
+  gameSceneBackgroundImage: {fileID: 21300000, guid: 77b8a0be6d0b5ab4b9ebcb2c9fde2e2b, type: 3}
